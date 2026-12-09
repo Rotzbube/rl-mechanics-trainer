@@ -6,6 +6,10 @@ The full tracked file tree of [Speedflip Lab](https://github.com/Rotzbube/speedf
 
 The repository is deliberately modular: index.html is the hub; speedflip/, walldash/, chaindash/, halfflip/ and wavedash/ are separate labs. shared/css/ contains navigation and hub styling. Future shared input components can be extracted after validating each mechanic. Planned labs are noindex placeholders without trainer implementations.
 
+## Hub localization
+
+The hub and planned pages use shared/css/hub.css, shared/js/hub-translations.js and shared/js/hub.js. English is the static fallback; all ten locales mirror Speedflip Lab. The shared language preference remains `speedflip-lab-language`, so no trainer code or offline build changes are needed. Lab names and schematic identifiers are intentionally kept as consistent brand names. When adding a new lab, add its card and relative link in index.html, localize its description in every locale, and provide a return link. Check desktop, narrow mobile and RTL layouts.
+
 ## Local testing
 
 Extract the branch ZIP and run from the repository root:

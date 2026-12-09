@@ -14,7 +14,7 @@ This is a personal passion project, built to make learning difficult mechanics a
 | Half Flip Lab | Backflip, flip cancel and air roll input sequences to practice turning around quickly. | Planned |
 | Wave Dash Lab | Directional dodge and jump timing for landing-based acceleration techniques. | Planned |
 
-The existing Speedflip Lab has been imported into [`speedflip/`](speedflip/README.md). The [original live trainer](https://rotzbube.github.io/speedflip-lab/) remains available during the migration. The new platform has an initial navigation hub and reserved pages for the four planned labs; those trainers are not implemented yet.
+The existing Speedflip Lab has been imported into [`speedflip/`](speedflip/README.md). The [original live trainer](https://rotzbube.github.io/speedflip-lab/) remains available during the migration. The new platform has a multilingual navigation hub and reserved pages for the four planned labs; those trainers are not implemented yet. The hub and planned lab pages support the same ten languages as Speedflip Lab, including Arabic RTL.
 
 ## Repository structure
 
