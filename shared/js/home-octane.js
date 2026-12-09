@@ -79,10 +79,49 @@ if(!canvas||!status||!toggle||!select)return;
 const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let model=null,renderer=null,scale=0,frame=0,last=null,elapsed=0,visible=true,paused=reduced.matches,failed=false,staticOnly=false;
 const tr=k=>HUB_STRINGS[select.value]?.[k]??HUB_STRINGS.en[k];
+// The hero and all cards share the same model and renderer; no trainer or iframe is started.
+const previewToggle=document.getElementById('lab-previews-toggle');
+const previews=[...document.querySelectorAll('canvas[data-mechanic-preview]')].map(canvas=>({
+ canvas,draw:window.RLMechanicPreviews?.[canvas.dataset.mechanicPreview],visible:!('IntersectionObserver' in window),elapsed:0,ready:false,failed:false
+}));
+const stillTimes={speedflip:2500,walldash:1800,chaindash:700,halfflip:3900,wavedash:2600};
+let previewPaused=reduced.matches,previewFrame=0,previewLast=null;
+function paintPreview(entry,still=false){
+ if(!renderer||!entry.draw||entry.failed)return;
+ try{
+  if(!entry.canvas.getContext('2d'))throw Error('Canvas unavailable');
+  entry.draw(entry.canvas,still?(stillTimes[entry.canvas.dataset.mechanicPreview]||0):entry.elapsed,model,renderer);
+  entry.canvas.classList.add('is-ready');entry.canvas.parentElement.classList.add('is-ready');entry.ready=true;
+ }catch(e){entry.failed=true;entry.canvas.classList.remove('is-ready');entry.canvas.parentElement.classList.remove('is-ready')}
+}
+function canPreview(){return !!renderer&&!previewPaused&&!staticOnly&&!document.hidden&&previews.some(e=>e.visible&&e.draw&&!e.failed)}
+function stopPreviews(){if(previewFrame)cancelAnimationFrame(previewFrame);previewFrame=0;previewLast=null}
+function previewTick(now){
+ previewFrame=0;
+ if(!canPreview()){stopPreviews();return}
+ if(previewLast===null||now-previewLast>=42){
+  const delta=previewLast===null?0:Math.min(now-previewLast,100);previewLast=now;
+  for(const entry of previews)if(entry.visible&&!entry.failed){entry.elapsed+=delta;paintPreview(entry)}
+ }
+ if(canPreview())previewFrame=requestAnimationFrame(previewTick);
+}
+function schedulePreviews(){
+ if(renderer&&!document.hidden)for(const entry of previews)if(entry.visible&&!entry.ready)paintPreview(entry,previewPaused||staticOnly);
+ if(canPreview()){if(!previewFrame)previewFrame=requestAnimationFrame(previewTick)}else stopPreviews();
+}
+if(previewToggle)previewToggle.addEventListener('click',()=>{previewPaused=!previewPaused;updateText();schedulePreviews()});
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  for(const change of entries){const entry=previews.find(e=>e.canvas===change.target);if(entry)entry.visible=change.isIntersecting}
+  schedulePreviews();
+ },{threshold:.03});
+ for(const entry of previews)observer.observe(entry.canvas);
+}
 function updateText(){
   status.hidden=!!renderer&&!failed;status.textContent=failed?tr('octaneUnavailable'):tr('octaneLoading');
   toggle.textContent=tr(paused?'octanePlay':'octanePause');
   toggle.disabled=!model||failed||staticOnly;
+  if(previewToggle){previewToggle.textContent=tr(previewPaused?'octanePlay':'octanePause');previewToggle.disabled=!renderer||failed||staticOnly;previewToggle.setAttribute('aria-pressed',String(!previewPaused))}
 }
 function draw(){
   if(!ctx||!renderer)return;
@@ -104,8 +143,8 @@ function tick(now){frame=0;if(!canAnimate()){last=null;return}if(last!==null)ela
 function schedule(){if(canAnimate()){if(!frame)frame=requestAnimationFrame(tick)}else stop()}
 toggle.addEventListener('click',()=>{paused=!paused;updateText();schedule()});
 select.addEventListener('change',updateText);window.addEventListener('pageshow',updateText);window.addEventListener('storage',event=>{if(event.key==='speedflip-lab-language')updateText()});
-document.addEventListener('visibilitychange',schedule);
-reduced.addEventListener?.('change',event=>{paused=event.matches;updateText();schedule()});
+document.addEventListener('visibilitychange',()=>{schedule();schedulePreviews()});
+reduced.addEventListener?.('change',event=>{paused=event.matches;previewPaused=event.matches;updateText();schedule();schedulePreviews()});
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.03}).observe(canvas);
 async function load(){
   try{
@@ -114,8 +153,8 @@ async function load(){
     if(!response.ok)throw Error('HTTP '+response.status);
     model=parseOctane(await response.arrayBuffer());scale=fitScale(model);
     try{renderer=makeOctaneGL(model)}catch(e){renderer=makeOctaneCanvas(model);staticOnly=true;paused=true}
-    draw();canvas.classList.add('is-ready');updateText();schedule();
-  }catch(e){failed=true;renderer=null;canvas.classList.remove('is-ready');updateText();stop()}
+    draw();canvas.classList.add('is-ready');updateText();schedule();schedulePreviews();
+  }catch(e){failed=true;renderer=null;canvas.classList.remove('is-ready');updateText();stop();stopPreviews()}
 }
 updateText();load();
 

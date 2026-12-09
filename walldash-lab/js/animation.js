@@ -72,13 +72,24 @@ function makeOctaneCanvas(model){
  return {render,dispose:()=>{}};
 }
 
+// Home mode only renders the existing wall lesson, not trainer controls.
+if(document.querySelector('[data-mechanic-preview="walldash"]')){
+ const previews=window.RLMechanicPreviews||(window.RLMechanicPreviews={});
+ const alternating=WallDash.config({method:'alternating',side:1}),held=WallDash.config({method:'held',side:1});
+ previews.walldash=(canvas,ms,model,renderer)=>{
+  const config=ms%9600<4800?alternating:held;
+  paint(canvas,canvas.getContext('2d'),lessonPose(ms*.5,config),config.side,false,{model,renderer,preview:true});
+ };
+ return;
+}
 const $=id=>document.getElementById(id),canvas=$('wall-motion'),hero=$('wall-hero'),status=$('wall-model-status'),play=$('lesson-play'),speed=$('lesson-speed'),slider=$('lesson-progress'),language=$('hub-language');
 if(!canvas||!hero)return;
 const ctx=canvas.getContext('2d'),hctx=hero.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let model=null,renderer=null,staticOnly=false,playing=!reduced.matches,frame=0,last=null,elapsed=0,visible=true,failed=false,config=window.wallDashSettings();
 const tr=k=>WALL_STRINGS[language.value]?.[k]??WALL_STRINGS.en[k];
 function label(){play.textContent=tr(playing?'pause':'play');play.setAttribute('aria-pressed',String(playing));status.hidden=!!renderer&&!failed;status.textContent=tr(failed?'unavailable':'loading')}
-function paint(target,context,p,side,heroView=false){
+function paint(target,context,p,side,heroView=false,scene={model,renderer}){
+ const {model,renderer}=scene;
  if(!context)return;context.clearRect(0,0,W,H);
  const screen=v=>{const q=camera(v);return [W/2+q[0]*82,H*.54-q[1]*82,q[2]]};
  const line=(points,color,width=1,dash=[])=>{context.beginPath();points.forEach((v,i)=>{const a=screen(v);i?context.lineTo(a[0],a[1]):context.moveTo(a[0],a[1])});context.strokeStyle=color;context.lineWidth=width;context.setLineDash(dash);context.stroke();context.setLineDash([])};
@@ -89,7 +100,7 @@ function paint(target,context,p,side,heroView=false){
  line([[-3.6,-1.35,0],[3.5,-1.35,0],[3.25,-1.12,0]],'#57e4a8',2,[6,6]);
  if(renderer){const q=projection(model,p,side);context.drawImage(renderer.render(W,H,q.project,q.rotation,true),0,0)}
  if(p.flight>.05){line([[-2.8,.65,0],[-1.4,.65,side*.6],[0,.65,side*1.1],[1.4,.65,side*.6],[2.8,.65,0]],'#54d7f0',2,[5,6])}
- context.fillStyle='#a1bed7';context.font='11px monospace';context.fillText('OCTANE / WALL CONTACT',20,24);
+ if(!scene.preview){context.fillStyle='#a1bed7';context.font='11px monospace';context.fillText('OCTANE / WALL CONTACT',20,24)}
  if(!renderer){context.font='15px system-ui';context.textAlign='center';context.fillText(tr(failed?'unavailable':'loading'),W/2,H/2);context.textAlign='start'}
 }
 function draw(){const p=lessonPose(elapsed,config);slider.value=Math.round(p.phase*1000);$('lesson-knob').setAttribute('transform','translate('+p.x*30+' '+p.y*30+')');$('lesson-arrow').setAttribute('d','M230 200L'+(230+p.x*66)+' '+(200+p.y*66));$('lesson-jump').setAttribute('opacity',p.jump?'1':'0');$('lesson-jump-label').textContent=tr(p.jump?'press':'off')+' · '+config.jump;paint(canvas,ctx,p,config.side);paint(hero,hctx,p,config.side,true)}

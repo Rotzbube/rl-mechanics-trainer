@@ -47,7 +47,7 @@ function makeOctaneCanvas(model){
 async function installOctane(buffer){const model=parseOctane(buffer);let renderer;try{renderer=makeOctaneGL(model)}catch(e){renderer=makeOctaneCanvas(model)}octaneGL?.dispose();importedOctane=model;motionScaleCache=null;octaneGL=renderer;modelFailed=false;octaneStatus.textContent='Octane · Jako / CC BY 4.0';$l('lab-model-retry').hidden=true;drawCar($l('lab-hero-car'),{pitch:.02,roll:.02,wire:true,yaw:-.83});render(pos)}
 async function loadOctane(url){modelFailed=false;octaneStatus.textContent=labText('loading');try{const response=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error('HTTP '+response.status);await installOctane(await response.arrayBuffer());return true}catch(e){if(!importedOctane){modelFailed=true;octaneStatus.textContent=labText('unavailable');$l('lab-model-retry').hidden=false;drawCar($l('lab-hero-car'),{pitch:.02,roll:.02,wire:true,yaw:-.83});render(pos)}return false}}
 
-$l('lab-model-retry').addEventListener('click',()=>loadOctane(octaneSource));
+$l('lab-model-retry')?.addEventListener('click',()=>loadOctane(octaneSource));
 
 function motionPose(pos,dir){
  // Schematic speedflip: the local X axis is the car's longitudinal axis.
@@ -80,7 +80,7 @@ function fitMotionScale(w,h){
  motionScaleCache={model:importedOctane,w,h,scale};return scale;
 }
 function drawCar(canvas,{pitch=0,roll=0,wire=false,yaw=-.73,lift=0,progress=0,mirror=-1}={}){
- const ctx=canvas.getContext('2d');if(!ctx)return;const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);const scale=wire? Math.min(w*.157,h*.204):fitMotionScale(w,h),cy=h*(wire?.58:.68); const cameraTilt=wire?.77:.30; const turn=v=>rz(rx([v[0],v[1]-.65,v[2]],roll),pitch); const bottom=wire?0:importedOctane?importedOctane.all.reduce((min,v)=>Math.min(min,turn(v)[1]),Infinity):0; const vertical=wire?0:-.66-bottom+lift;
+ const ctx=canvas.getContext('2d');if(!ctx)return;const preview=canvas.hasAttribute('data-mechanic-preview');const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);const scale=wire? Math.min(w*.157,h*.204):fitMotionScale(w,h),cy=h*(wire?.58:.68); const cameraTilt=wire?.77:.30; const turn=v=>rz(rx([v[0],v[1]-.65,v[2]],roll),pitch); const bottom=wire?0:importedOctane?importedOctane.all.reduce((min,v)=>Math.min(min,turn(v)[1]),Infinity):0; const vertical=wire?0:-.66-bottom+lift;
  const viewPoint=v=>{let q=turn(v);q[1]+=vertical;return rx(ry(q,yaw),cameraTilt)};
 
  const transform=v=>{const q=viewPoint(v);return [w*.5+q[0]*scale,cy-q[1]*scale,q[2]]};
@@ -89,7 +89,17 @@ function drawCar(canvas,{pitch=0,roll=0,wire=false,yaw=-.73,lift=0,progress=0,mi
  if(!octaneGL){ctx.fillStyle='#a1bed7';ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText(labText(modelFailed?'unavailable':'loading'),w/2,h/2);ctx.textAlign='start';return}
  const rotate=v=>rx(ry(rz(rx(v,roll),pitch),yaw),cameraTilt);const rotation=[[1,0,0],[0,1,0],[0,0,1]].flatMap(rotate);ctx.drawImage(octaneGL.render(w,h,transform,rotation,wire),0,0);
   if(wire){ctx.save();ctx.strokeStyle='#7db5e372';ctx.lineWidth=1;ctx.setLineDash([4,5]);ctx.strokeRect(w*.08,h*.08,w*.84,h*.84);ctx.beginPath();ctx.moveTo(w*.50,h*.09);ctx.lineTo(w*.50,h*.91);ctx.moveTo(w*.09,h*.56);ctx.lineTo(w*.91,h*.56);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#a8d9f9';ctx.font='11px monospace';ctx.fillText(labText('axonometric'),w*.09,h*.075);ctx.fillText('JAKO / CC BY 4.0',w*.09,h*.95);ctx.restore()}
- if(!wire&&progress<.94){const phase=progress<.26?0:progress<.48?1:progress<.78?2:3;const arcColor=phase===2?'#57e4a8':'#d7f0ff';ctx.save();ctx.shadowBlur=9;ctx.shadowColor=arcColor;for(const x of [-2.4,2.35]){const pts=Array.from({length:52},(_,i)=>{let a=(i/51*1.65+.08)*Math.PI*mirror;return [x,.65+1.4*Math.cos(a),1.4*Math.sin(a)]});line(pts,arcColor,2.4);let e=pts.at(-1),p=pts.at(-3),a=transform(e),b=transform(p),angle=Math.atan2(a[1]-b[1],a[0]-b[0]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[0]-13*Math.cos(angle-.46),a[1]-13*Math.sin(angle-.46));ctx.moveTo(a[0],a[1]);ctx.lineTo(a[0]-13*Math.cos(angle+.46),a[1]-13*Math.sin(angle+.46));ctx.strokeStyle=arcColor;ctx.lineWidth=2.4;ctx.stroke()}ctx.restore();ctx.font='11px monospace';ctx.fillStyle='#a1bed7';ctx.fillText(labText('rollPitch'),18,24);ctx.fillText(labText('slowMotion'),18,h-15)}else if(!wire){ctx.fillStyle='#57e4a8';ctx.font='bold 15px monospace';ctx.fillText(labText('landed'),18,25);ctx.fillStyle='#a1bed7';ctx.font='11px monospace';ctx.fillText(labText('recovery'),18,h-15)}
+ if(!wire&&progress<.94){const phase=progress<.26?0:progress<.48?1:progress<.78?2:3;const arcColor=phase===2?'#57e4a8':'#d7f0ff';ctx.save();ctx.shadowBlur=9;ctx.shadowColor=arcColor;for(const x of [-2.4,2.35]){const pts=Array.from({length:52},(_,i)=>{let a=(i/51*1.65+.08)*Math.PI*mirror;return [x,.65+1.4*Math.cos(a),1.4*Math.sin(a)]});line(pts,arcColor,2.4);let e=pts.at(-1),p=pts.at(-3),a=transform(e),b=transform(p),angle=Math.atan2(a[1]-b[1],a[0]-b[0]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[0]-13*Math.cos(angle-.46),a[1]-13*Math.sin(angle-.46));ctx.moveTo(a[0],a[1]);ctx.lineTo(a[0]-13*Math.cos(angle+.46),a[1]-13*Math.sin(angle+.46));ctx.strokeStyle=arcColor;ctx.lineWidth=2.4;ctx.stroke()}ctx.restore();if(!preview){ctx.font='11px monospace';ctx.fillStyle='#a1bed7';ctx.fillText(labText('rollPitch'),18,24);ctx.fillText(labText('slowMotion'),18,h-15)}}else if(!wire&&!preview){ctx.fillStyle='#57e4a8';ctx.font='bold 15px monospace';ctx.fillText(labText('landed'),18,25);ctx.fillStyle='#a1bed7';ctx.font='11px monospace';ctx.fillText(labText('recovery'),18,h-15)}
+}
+// Home mode reuses the lesson pose and painter without initializing trainer controls.
+if(document.querySelector('[data-mechanic-preview="speedflip"]')){
+ const previews=window.RLMechanicPreviews||(window.RLMechanicPreviews={});
+ previews.speedflip=(canvas,ms,model,renderer)=>{
+  importedOctane=model;octaneGL=renderer;
+  const p=Math.min(1,(ms%5600)/4800);
+  drawCar(canvas,{...motionPose(p,-1),progress:p,mirror:-1});
+ };
+ return;
 }
 let pos=0,dir=-1,playing=false,scrollSync=true,playStart=0,frame=0,lastPhase=-1,scrollFrame=0;
 const slider=$l('lab-progress'), flow=$l('lab-flow'), lessons=[...document.querySelectorAll('.lab-lesson')];

@@ -66,13 +66,23 @@ function makeOctaneCanvas(model){
  return {render,dispose:()=>{}};
 }
 
+// Home mode uses the same three lesson poses and the shared painter.
+if(document.querySelector('[data-mechanic-preview="chaindash"]')){
+ const previews=window.RLMechanicPreviews||(window.RLMechanicPreviews={});
+ for(const [key,kind,side] of [['chaindash','chain',1],['halfflip','half',1],['wavedash','wave',0]]){
+  const config={kind,side};
+  previews[key]=(canvas,ms,model,renderer)=>paint(canvas.getContext('2d'),lessonPose(ms*.5,config),{model,renderer,config,preview:true});
+ }
+ return;
+}
 const $=id=>document.getElementById(id),hero=$('ground-hero'),canvas=$('ground-motion'),status=$('ground-model-status'),play=$('lesson-play'),speed=$('lesson-speed'),slider=$('lesson-progress'),language=$('hub-language');
 if(!hero||!canvas)return;
 const ctx=canvas.getContext('2d'),hctx=hero.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let model=null,renderer=null,staticOnly=false,playing=!reduced.matches,frame=0,last=null,elapsed=0,visible=true,failed=false,config=window.groundSettings();
 const tr=k=>GROUND_STRINGS[language.value]?.[k]??GROUND_STRINGS.en[k];
 function label(){play.textContent=tr(playing?'pause':'play');play.setAttribute('aria-pressed',String(playing));status.hidden=!!renderer&&!failed;status.textContent=tr(failed?'unavailable':'loading')}
-function paint(context,p){
+function paint(context,p,scene={model,renderer,config}){
+ const {model,renderer,config}=scene;
  if(!context)return;context.clearRect(0,0,W,H);
  const screen=v=>{const q=camera(v);return [W/2+q[0]*SCALE,GROUND-q[1]*SCALE,q[2]]};
  const line=(points,color,width=1,dash=[])=>{context.beginPath();points.forEach((v,i)=>{const a=screen(v);i?context.lineTo(a[0],a[1]):context.moveTo(a[0],a[1])});context.strokeStyle=color;context.lineWidth=width;context.setLineDash(dash);context.stroke();context.setLineDash([])};
@@ -82,7 +92,7 @@ function paint(context,p){
  line([[-4.5,0,0],[4.5,0,0]],'#57e4a866',2,[5,6]);
  context.fillStyle='#06101b99';context.beginPath();context.ellipse(W/2+p.travel*SCALE,GROUND+13,123,15,0,0,Math.PI*2);context.fill();
  if(renderer){const q=projectModel(model,p);context.globalAlpha=p.fade;context.drawImage(renderer.render(W,H,q.project,q.rotation,true),0,0);context.globalAlpha=1}
- context.fillStyle='#a1bed7';context.font='11px monospace';context.fillText('OCTANE / INPUT SCHEMATIC',18,24);
+ if(!scene.preview){context.fillStyle='#a1bed7';context.font='11px monospace';context.fillText('OCTANE / INPUT SCHEMATIC',18,24)}
  if(!renderer){context.font='15px system-ui';context.textAlign='center';context.fillText(tr(failed?'unavailable':'loading'),W/2,H/2);context.textAlign='start'}
 }
 function draw(){
