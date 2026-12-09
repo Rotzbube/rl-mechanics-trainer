@@ -16,9 +16,9 @@ The homepage uses the same locally hosted Jako Octane GLB and blueprint renderin
 
 For full controller illustrations in future labs, use the existing DualShock-style design in `speedflip-lab/index.html` (`#lab-controller`). A neutral static reference is available at `shared/assets/controller.svg`; for live input feedback reuse the original SVG geometry and adapt the highlights. Do not change the existing Speedflip illustration unnecessarily.
 
-## URL compatibility
+## Lab URLs
 
-The canonical lab directories are `speedflip-lab/`, `walldash-lab/`, `chaindash-lab/`, `halfflip-lab/` and `wavedash-lab/`. Former short paths contain redirect-only HTML pages (including the old Speedflip offline URL). These retain query strings and fragments when JavaScript is available, with a meta refresh and direct link as fallback. GitHub Pages serves static HTML, so these are client-side redirects, not HTTP 301 responses. Keep them out of the sitemap. The separate original `/speedflip-lab/` website remains unchanged.
+Use `speedflip-lab/`, `walldash-lab/`, `chaindash-lab/`, `halfflip-lab/` and `wavedash-lab/` as the canonical lab directories. The separate original `/speedflip-lab/` website remains unchanged.
 
 ## Local testing
 

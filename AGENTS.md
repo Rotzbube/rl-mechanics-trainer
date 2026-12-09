@@ -1,6 +1,6 @@
 # RL Mechanics Trainer — development guidance
 
-- The repository hosts the RL Mechanics Lab web platform. Root index.html is the navigation hub; each mechanic has its own directory and entry page. Use the `-lab` suffix for every mechanic directory and canonical URL. All web labs must link back to the hub using a relative ../ link. Keep former short paths as redirect-only compatibility pages; do not develop trainers there.
+- The repository hosts the RL Mechanics Lab web platform. Root index.html is the navigation hub; each mechanic has its own directory and entry page. Use the `-lab` suffix for every mechanic directory and canonical URL. All web labs must link back to the hub using a relative ../ link.
 - Preserve the original Speedflip Lab behavior, translations, 3D attribution, settings keys, analytics consent behavior, generated offline file and existing header layout. See speedflip-lab/AGENTS.md for lab-specific instructions.
 - Keep shared components in shared/ only when genuinely reused; keep mechanic-specific logic and assets within each lab. Do not prematurely refactor working trainer code.
 - Controller artwork standard: reuse the existing DualShock-style SVG (`speedflip-lab/index.html`, `#lab-controller`) for full controller illustrations; use `shared/assets/controller.svg` for neutral static views. Keep its silhouette, gradients, face-button symbols, and stick geometry. Adapt input highlights to each lab; do not substitute a different controller drawing. Small generic UI icons are not full illustrations.
