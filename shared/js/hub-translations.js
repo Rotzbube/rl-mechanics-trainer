@@ -36,7 +36,11 @@ const HUB_STRINGS = {
     "source": "Source code",
     "feedback": "Feedback",
     "home": "Home",
-    "plannedLabel": "Planned lab"
+    "plannedLabel": "Planned lab",
+    "octaneLoading": "Loading Octane model…",
+    "octaneUnavailable": "Octane model unavailable",
+    "octanePlay": "Play animation",
+    "octanePause": "Pause animation"
   },
   "de": {
     "language": "Sprache",
@@ -74,7 +78,11 @@ const HUB_STRINGS = {
     "source": "Quellcode",
     "feedback": "Feedback",
     "home": "Startseite",
-    "plannedLabel": "Geplantes Lab"
+    "plannedLabel": "Geplantes Lab",
+    "octaneLoading": "Octane-Modell wird geladen…",
+    "octaneUnavailable": "Octane-Modell nicht verfügbar",
+    "octanePlay": "Animation abspielen",
+    "octanePause": "Animation pausieren"
   },
   "fr": {
     "language": "Langue",
@@ -112,7 +120,11 @@ const HUB_STRINGS = {
     "source": "Code source",
     "feedback": "Commentaires",
     "home": "Accueil",
-    "plannedLabel": "Lab prévu"
+    "plannedLabel": "Lab prévu",
+    "octaneLoading": "Chargement du modèle Octane…",
+    "octaneUnavailable": "Modèle Octane indisponible",
+    "octanePlay": "Lire l’animation",
+    "octanePause": "Mettre en pause"
   },
   "es": {
     "language": "Idioma",
@@ -150,7 +162,11 @@ const HUB_STRINGS = {
     "source": "Código fuente",
     "feedback": "Comentarios",
     "home": "Inicio",
-    "plannedLabel": "Lab previsto"
+    "plannedLabel": "Lab previsto",
+    "octaneLoading": "Cargando modelo Octane…",
+    "octaneUnavailable": "Modelo Octane no disponible",
+    "octanePlay": "Reproducir animación",
+    "octanePause": "Pausar animación"
   },
   "pt-BR": {
     "language": "Idioma",
@@ -188,7 +204,11 @@ const HUB_STRINGS = {
     "source": "Código-fonte",
     "feedback": "Feedback",
     "home": "Início",
-    "plannedLabel": "Lab planejado"
+    "plannedLabel": "Lab planejado",
+    "octaneLoading": "Carregando modelo Octane…",
+    "octaneUnavailable": "Modelo Octane indisponível",
+    "octanePlay": "Reproduzir animação",
+    "octanePause": "Pausar animação"
   },
   "it": {
     "language": "Lingua",
@@ -226,7 +246,11 @@ const HUB_STRINGS = {
     "source": "Codice sorgente",
     "feedback": "Feedback",
     "home": "Home",
-    "plannedLabel": "Lab previsto"
+    "plannedLabel": "Lab previsto",
+    "octaneLoading": "Caricamento modello Octane…",
+    "octaneUnavailable": "Modello Octane non disponibile",
+    "octanePlay": "Riproduci animazione",
+    "octanePause": "Pausa animazione"
   },
   "ar": {
     "language": "اللغة",
@@ -264,7 +288,11 @@ const HUB_STRINGS = {
     "source": "الشيفرة المصدرية",
     "feedback": "الملاحظات",
     "home": "الرئيسية",
-    "plannedLabel": "مختبر مخطط له"
+    "plannedLabel": "مختبر مخطط له",
+    "octaneLoading": "جارٍ تحميل نموذج Octane…",
+    "octaneUnavailable": "نموذج Octane غير متاح",
+    "octanePlay": "تشغيل الحركة",
+    "octanePause": "إيقاف الحركة مؤقتًا"
   },
   "nl": {
     "language": "Taal",
@@ -302,7 +330,11 @@ const HUB_STRINGS = {
     "source": "Broncode",
     "feedback": "Feedback",
     "home": "Home",
-    "plannedLabel": "Gepland lab"
+    "plannedLabel": "Gepland lab",
+    "octaneLoading": "Octane-model laden…",
+    "octaneUnavailable": "Octane-model niet beschikbaar",
+    "octanePlay": "Animatie afspelen",
+    "octanePause": "Animatie pauzeren"
   },
   "pl": {
     "language": "Język",
@@ -340,7 +372,11 @@ const HUB_STRINGS = {
     "source": "Kod źródłowy",
     "feedback": "Opinie",
     "home": "Strona główna",
-    "plannedLabel": "Planowany lab"
+    "plannedLabel": "Planowany lab",
+    "octaneLoading": "Wczytywanie modelu Octane…",
+    "octaneUnavailable": "Model Octane niedostępny",
+    "octanePlay": "Odtwórz animację",
+    "octanePause": "Wstrzymaj animację"
   },
   "tr": {
     "language": "Dil",
@@ -378,6 +414,10 @@ const HUB_STRINGS = {
     "source": "Kaynak kodu",
     "feedback": "Geri bildirim",
     "home": "Ana sayfa",
-    "plannedLabel": "Planlanan lab"
+    "plannedLabel": "Planlanan lab",
+    "octaneLoading": "Octane modeli yükleniyor…",
+    "octaneUnavailable": "Octane modeli kullanılamıyor",
+    "octanePlay": "Animasyonu oynat",
+    "octanePause": "Animasyonu duraklat"
   }
 };
