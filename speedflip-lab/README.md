@@ -41,3 +41,7 @@ The Octane model is [Octane – Rocket League Car by Jako](https://sketchfab.com
 Speedflip Lab is an independent fan project and is not affiliated with Psyonix or Epic Games. Timing measurements are based on browser controller inputs and may differ from actual in-game measurements.
 
 [Developer documentation](DEVELOPMENT.md)
+
+## Training library
+
+[Return to RL Mechanics Lab](https://rotzbube.github.io/rl-mechanics-trainer/) | [Wall Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/walldash-lab/) | [Chain Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/chaindash-lab/) | [Half Flip Lab](https://rotzbube.github.io/rl-mechanics-trainer/halfflip-lab/) | [Wave Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/wavedash-lab/)
