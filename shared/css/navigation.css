@@ -1,0 +1,6 @@
+/* Shared web navigation. Independent of each trainer's layout. */
+.rl-lab-nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.rl-home-link{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:7px 12px;border:1px solid #36516d;border-radius:8px;background:#142338;color:#edf5ff;font-size:13px;font-weight:650;text-decoration:none}
+.rl-home-link:hover{border-color:#54d7f0;color:#54d7f0}
+.rl-home-link:focus-visible{outline:2px solid #54d7f0;outline-offset:3px}
+html[dir="rtl"] .rl-back-arrow{transform:scaleX(-1)}
