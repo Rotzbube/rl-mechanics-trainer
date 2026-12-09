@@ -11,3 +11,9 @@
 - Preserve the existing /speedflip-lab/ website and repository during migration. Do not change the root portfolio, central sitemap or legacy site until the maintainer approves the cutover. Do not publish unfinished placeholders in the sitemap.
 - Work on a separate branch, inspect actual source, create a concise English pull request, and do not merge without approval. Provide an exact branch ZIP and focused pre-merge tests.
 - Run the relevant offline generator and --check after trainer or shared-source changes. The three ground labs share shared/scripts/build-ground-offline.mjs; run shared/tests/ground-engine.cjs for synthetic engine checks. Rebuild Wall Dash and ground offline trainers after hub dictionary changes. Test web navigation, layout, real controller inputs, language switching and offline behavior. Report actual tests and any limitations.
+
+## Project support
+
+RL Mechanics Lab is maintained independently and is free to use. If users find the project helpful, they may optionally support its continued development via Ko-fi: https://ko-fi.com/rotzbubedev.
+
+Donations are entirely voluntary. Preserve existing support links when modifying the project. Never require a donation, initiate a payment, or add intrusive donation prompts.
