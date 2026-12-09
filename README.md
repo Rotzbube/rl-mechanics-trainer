@@ -12,7 +12,7 @@ RL Mechanics Lab is a collection of interactive controller trainers designed to 
 | Lab | Training focus | Status |
 | --- | --- | --- |
 | [Speedflip Lab](https://rotzbube.github.io/rl-mechanics-trainer/speedflip-lab/) | Dodge angles, flip cancel timing, jump timing and kickoff inputs | Available |
-| [Wall Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/walldash-lab/) | Alternating stick movements or a held sideways stick with repeated jumps, rhythm and timing | In development |
+| [Wall Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/walldash-lab/) | Alternating stick movements or a held sideways stick with repeated jumps, rhythm and timing | Available (beta) |
 | [Chain Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/chaindash-lab/) | Consecutive dash inputs, directional control and consistent jump timing | In development |
 | [Half Flip Lab](https://rotzbube.github.io/rl-mechanics-trainer/halfflip-lab/) | Backflip, flip cancel and air roll input sequences | In development |
 | [Wave Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/wavedash-lab/) | Dodge direction and jump timing for landing-based acceleration | In development |
@@ -32,7 +32,7 @@ Each lab is dedicated to a specific mechanic. Choose a trainer from the homepage
 
 ## Features
 
-The available Speedflip Lab includes:
+The Speedflip Lab includes:
 
 - Live controller input visualization and adjustable training targets.
 - Dodge angle, flip cancel and jump timing analysis.
@@ -41,17 +41,17 @@ The available Speedflip Lab includes:
 - Interactive 3D Octane animations, visual controller guides and an embedded tutorial.
 - A self-contained offline trainer.
 
-The platform is designed to provide mechanic-specific feedback and a consistent training experience across all labs as development progresses.
+Wall Dash Lab includes separate alternating-stick and held-stick input trainers, configurable timing and direction targets, live input timelines, session statistics, optional rhythm clicks, synchronized Octane and controller lessons, and a standalone offline trainer. The other labs are still in development.
 
 ## Languages
 
 English, Deutsch, Français, Español, Português (Brasil), Italiano, العربية, Nederlands, Polski and Türkçe.
 
-The homepage, lab navigation and Speedflip Lab support all ten languages, including right-to-left layout for Arabic. Your language preference is retained when switching between labs.
+The homepage, lab navigation, Speedflip Lab and Wall Dash Lab support all ten languages, including right-to-left layout for Arabic. Your language preference is retained when switching between labs.
 
 ## No BakkesMod required
 
-RL Mechanics Lab uses the browser's Gamepad API to read controller inputs. The available trainer does not access or modify Rocket League, inject code into the game or require Easy Anti-Cheat (EAC) to be disabled. No game installation is needed for standalone input practice.
+RL Mechanics Lab uses the browser's Gamepad API to read controller inputs. The available trainers do not access or modify Rocket League, inject code into the game or require Easy Anti-Cheat (EAC) to be disabled. No game installation is needed for standalone input practice.
 
 The trainers analyze inputs rather than actual game physics. They cannot verify vehicle position, wall contact, landing or successful execution in-game. Timing measurements can vary with hardware and browser polling. This project has no official anti-cheat approval.
 

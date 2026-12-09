@@ -4,7 +4,7 @@
 
 The full tracked file tree of [Speedflip Lab](https://github.com/Rotzbube/speedflip-lab) at commit `5c8f426b19451a1f4e9c9f9ccc573651ca424bc6` was imported under speedflip-lab/. This is a source snapshot, not an import of Git history. The original repository and URL are retained. The trainer logic, shared trainer translations, 3D model, license, animation, styles and generated offline HTML remain byte-identical; only web navigation, web localization, URL-dependent metadata/analytics, and lab documentation were adjusted.
 
-The repository is deliberately modular: index.html is the hub; speedflip-lab/, walldash-lab/, chaindash-lab/, halfflip-lab/ and wavedash-lab/ are separate labs. shared/css/ contains navigation and hub styling. Future shared input components can be extracted after validating each mechanic. Planned labs are noindex placeholders without trainer implementations.
+The repository is deliberately modular: index.html is the hub; speedflip-lab/, walldash-lab/, chaindash-lab/, halfflip-lab/ and wavedash-lab/ are separate labs. shared/css/ contains navigation and hub styling. Future shared input components can be extracted after validating each mechanic. Wall Dash Lab has its own engine, trainer, localization, animation, offline build and synthetic tests. The remaining planned labs are noindex placeholders without trainer implementations.
 
 ## Hub localization
 
@@ -19,6 +19,10 @@ For full controller illustrations in future labs, use the existing DualShock-sty
 ## Lab URLs
 
 Use `speedflip-lab/`, `walldash-lab/`, `chaindash-lab/`, `halfflip-lab/` and `wavedash-lab/` as the canonical lab directories. The separate original `/speedflip-lab/` website remains unchanged.
+
+## Wall Dash Lab
+
+See [Wall Dash Lab documentation](walldash-lab/README.md) for the separate practice profiles, research limitations, controls and tests. Generate its standalone trainer with `node walldash-lab/scripts/build-offline.mjs` and verify with `--check`. Run `node walldash-lab/tests/engine.cjs` for synthetic engine checks. Rebuild the Wall Dash offline HTML after changes to its shared markup, styles, trainer, engine or either shared hub language file.
 
 ## Local testing
 
