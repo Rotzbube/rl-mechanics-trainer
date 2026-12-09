@@ -6,7 +6,7 @@ Master your Rocket League speedflips directly in your browser. No BakkesMod requ
 
 Speedflip Lab only reads controller inputs through the browser's Gamepad API. It does not access or modify Rocket League or inject code into the game. Being able to practice with EAC enabled was one of the main reasons for creating this passion project. This is not an official approval by Epic Games or Psyonix.
 
-[![Launch Speedflip Lab](https://img.shields.io/badge/PLAY_NOW-Speedflip_Lab-00C853?style=for-the-badge)](https://rotzbube.github.io/rl-mechanics-trainer/speedflip/)
+[![Launch Speedflip Lab](https://img.shields.io/badge/PLAY_NOW-Speedflip_Lab-00C853?style=for-the-badge)](https://rotzbube.github.io/rl-mechanics-trainer/speedflip-lab/)
 
 ## Train on a second monitor or on its own
 
@@ -26,7 +26,7 @@ Default training targets for classic diagonal speedflips: 22–38° dodge angle 
 
 ## Offline trainer
 
-[Open or save the standalone offline HTML](https://rotzbube.github.io/rl-mechanics-trainer/speedflip/offline.html), or use the **Download offline trainer** link on the website. Save the file locally and open it in a compatible desktop browser (Chrome or Edge recommended). The offline file includes the same trainer, translations and settings logic, but no learning lab, 3D asset, embedded video or analytics. No additional files or internet connection are required for practice. Browser and controller support can vary.
+[Open or save the standalone offline HTML](https://rotzbube.github.io/rl-mechanics-trainer/speedflip-lab/offline.html), or use the **Download offline trainer** link on the website. Save the file locally and open it in a compatible desktop browser (Chrome or Edge recommended). The offline file includes the same trainer, translations and settings logic, but no learning lab, 3D asset, embedded video or analytics. No additional files or internet connection are required for practice. Browser and controller support can vary.
 
 ## Support the project
 
