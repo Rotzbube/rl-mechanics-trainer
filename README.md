@@ -1,63 +1,74 @@
-# RL Mechanics Trainer
+# RL Mechanics Lab
 
-A free, browser-based Rocket League mechanics training platform focused on controller inputs, timing and muscle memory. No BakkesMod or game installation is required for standalone input practice.
+**Free Rocket League mechanics training, right in your browser.**
 
-This is a personal passion project, built to make learning difficult mechanics a little easier. The goal is to bring several dedicated trainers together in one place.
+RL Mechanics Lab is a collection of interactive controller trainers designed to help you improve your timing, understand your inputs and build muscle memory. Practice alongside Rocket League on a second monitor or train independently without launching the game.
 
-## Mechanics
+[![Open RL Mechanics Lab](https://img.shields.io/badge/Open-RL_Mechanics_Lab-54D7F0?style=for-the-badge)](https://rotzbube.github.io/rl-mechanics-trainer/)
+[![Support on Ko-fi](https://img.shields.io/badge/Support_on-Ko--fi-FFDD91?style=for-the-badge&logo=ko-fi)](https://ko-fi.com/rotzbubedev)
 
-| Trainer | What you can practice | Status |
+## Training labs
+
+| Lab | Training focus | Status |
 | --- | --- | --- |
-| [Speedflip Lab](https://rotzbube.github.io/speedflip-lab/) | Diagonal dodge angles, flip cancel timing, jump timing and kickoff input sequences. | Available |
-| Wall Dash Lab | Repeated wall dash inputs using alternating left/right stick movements or a held sideways stick with repeated jumps. Focus on rhythm and jump intervals. | Planned |
-| Chain Dash Lab | Linking consecutive dashes and practicing consistent jump timing and directional inputs. | Planned |
-| Half Flip Lab | Backflip, flip cancel and air roll input sequences to practice turning around quickly. | Planned |
-| Wave Dash Lab | Directional dodge and jump timing for landing-based acceleration techniques. | Planned |
+| [Speedflip Lab](https://rotzbube.github.io/rl-mechanics-trainer/speedflip/) | Dodge angles, flip cancel timing, jump timing and kickoff inputs | Available |
+| [Wall Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/walldash/) | Alternating stick movements or a held sideways stick with repeated jumps, rhythm and timing | In development |
+| [Chain Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/chaindash/) | Consecutive dash inputs, directional control and consistent jump timing | In development |
+| [Half Flip Lab](https://rotzbube.github.io/rl-mechanics-trainer/halfflip/) | Backflip, flip cancel and air roll input sequences | In development |
+| [Wave Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/wavedash/) | Dodge direction and jump timing for landing-based acceleration | In development |
 
-The existing Speedflip Lab has been imported into [`speedflip/`](speedflip/README.md). The [original live trainer](https://rotzbube.github.io/speedflip-lab/) remains available during the migration. The new platform has a multilingual navigation hub and reserved pages for the four planned labs; those trainers are not implemented yet. The hub and planned lab pages support the same ten languages as Speedflip Lab, including Arabic RTL.
+Each lab is dedicated to a specific mechanic. Choose a trainer from the homepage and return to the training library whenever you want to switch mechanics. Labs marked **In development** are not playable yet.
 
-## Repository structure
+## How to train
 
-```text
-index.html       # RL Mechanics Lab home
-shared/          # Platform navigation and hub styles
-speedflip/       # Existing trainer, web guide, assets and offline build
-walldash/        # Planned lab
-chaindash/       # Planned lab
-halfflip/        # Planned lab
-wavedash/        # Planned lab
-```
+1. Open [RL Mechanics Lab](https://rotzbube.github.io/rl-mechanics-trainer/) and choose an available trainer.
+2. Connect a compatible USB or Bluetooth controller and press a button to activate it in your browser.
+3. Match your controller bindings to your in-game settings.
+4. Practice the mechanic and use the feedback to refine your inputs.
 
-See [development documentation](DEVELOPMENT.md) for the migration and local testing.
+**Second monitor:** Keep the trainer visible while playing Rocket League in Free Play or a training pack. Background controller input depends on your browser, controller and system configuration. If inputs stop updating, refocus the browser and check controller detection.
 
-## How it works
+**Standalone:** Practice with just your controller, without running Rocket League. For offline practice, [download Speedflip Lab as a standalone HTML file](https://rotzbube.github.io/rl-mechanics-trainer/speedflip/offline.html) and open it locally in a compatible desktop browser.
 
-The platform is designed around the browser's Gamepad API. Connect a compatible controller and practice without opening Rocket League, or keep the trainer visible on a second monitor while playing, if your browser and controller support background gamepad input.
+## Features
 
-The existing Speedflip Lab measures controller inputs without accessing or modifying Rocket League or injecting code into the game. It does not require disabling Easy Anti-Cheat (EAC). The planned trainers will follow the same browser-based approach.
+The available Speedflip Lab includes:
 
-## Project goals
+- Live controller input visualization and adjustable training targets.
+- Dodge angle, flip cancel and jump timing analysis.
+- Custom controller bindings, free practice and continuous kickoff modes.
+- Session statistics, input timelines and CSV export.
+- Interactive 3D Octane animations, visual controller guides and an embedded tutorial.
+- A self-contained offline trainer.
 
-- Dedicated input analysis and feedback for each mechanic.
-- Configurable controller bindings and training targets.
-- Visual guides, input timelines and session statistics.
-- Consistent interface and shared settings across trainers.
-- Multilingual support and standalone offline training where practical.
+The platform is designed to provide mechanic-specific feedback and a consistent training experience across all labs as development progresses.
 
-Training targets are practice aids, not official game physics thresholds. A browser-based trainer cannot verify vehicle position, wall contact, landing, or whether a mechanic succeeded in-game.
+## Languages
 
-## Feedback
+English, Deutsch, Français, Español, Português (Brasil), Italiano, العربية, Nederlands, Polski and Türkçe.
 
-Suggestions, bug reports and feedback from players are welcome through [GitHub Issues](https://github.com/Rotzbube/rl-mechanics-trainer/issues).
+The homepage, lab navigation and Speedflip Lab support all ten languages, including right-to-left layout for Arabic. Your language preference is retained when switching between labs.
 
-## Support the project
+## No BakkesMod required
 
-All trainers are intended to remain free. If you find the project useful and want to support its development, you can optionally donate through Ko-fi.
+RL Mechanics Lab uses the browser's Gamepad API to read controller inputs. The available trainer does not access or modify Rocket League, inject code into the game or require Easy Anti-Cheat (EAC) to be disabled. No game installation is needed for standalone input practice.
 
-[![Support on Ko-fi](https://img.shields.io/badge/Support_on_Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/rotzbubedev)
+The trainers analyze inputs rather than actual game physics. They cannot verify vehicle position, wall contact, landing or successful execution in-game. Timing measurements can vary with hardware and browser polling. This project has no official anti-cheat approval.
 
-[Developer website](https://rotzbube.github.io/) · [GitHub profile](https://github.com/Rotzbube)
+## Feedback & support
+
+This is a personal passion project and the trainers are free to use. Suggestions, bug reports and feedback are welcome through [GitHub Issues](https://github.com/Rotzbube/rl-mechanics-trainer/issues).
+
+If you enjoy the project and would like to support its development, donations are completely optional.
+
+[![Ko-fi](https://img.shields.io/badge/Support_me_on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/rotzbubedev)
+
+## Credits & development
+
+- Octane 3D model by [Jako](https://sketchfab.com/fairlight51), licensed under CC BY 4.0. See the [full model attribution](speedflip/assets/octane.LICENSE.md).
+- Speedflip training targets are informed by [Tyni SpeedFlipTrainer](https://github.com/tynidev/SpeedFlipTrainer); see the [target rationale](speedflip/DEVELOPMENT.md#training-targets).
+- For repository structure, local testing and development instructions, see [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Disclaimer
 
-RL Mechanics Trainer is an independent fan project and is not affiliated with or endorsed by Epic Games or Psyonix. Rocket League belongs to its respective rights holders. Browser input measurements may differ from actual in-game measurements. No official anti-cheat approval is claimed.
+RL Mechanics Lab is an independent fan project and is not affiliated with or endorsed by Epic Games or Psyonix. Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.
