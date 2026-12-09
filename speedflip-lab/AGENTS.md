@@ -13,7 +13,7 @@
 - The web learning lab and shared trainer support all ten languages. Preserve all translations and RTL support.
 - Preserve controller detection, live stick visualization, speedflip angle/cancel/first-jump analysis, practice modes, settings, statistics and existing translations unless explicitly requested.
 - Keep analytics behavior and privacy controls unchanged unless explicitly requested.
-- This lab lives in `speedflip/` within RL Mechanics Trainer. Maintain compatibility with `/rl-mechanics-trainer/speedflip/`, relative asset URLs and the `../` web-only return link. Follow the parent AGENTS.md as well. Keep trainer-specific changes inside this folder; the existing offline generator is run from here or via `node speedflip/scripts/build-offline.mjs` at repository root.
+- This lab lives in `speedflip-lab/` within RL Mechanics Trainer. Maintain compatibility with `/rl-mechanics-trainer/speedflip-lab/`, relative asset URLs and the `../` web-only return link. Follow the parent AGENTS.md as well. Keep trainer-specific changes inside this folder; the existing offline generator is run from here or via `node speedflip-lab/scripts/build-offline.mjs` at repository root.
 - Google Search Console verification, robots.txt and the central sitemap are maintained in Rotzbube/rotzbube.github.io. Do not reintroduce a project-specific verification tag or sitemap; preserve this project's canonical URL and SEO metadata, including its favicon.
 
 ## Graphics and animation

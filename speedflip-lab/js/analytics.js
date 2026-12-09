@@ -1,6 +1,6 @@
 
 (()=>{
-  const live=location.protocol==='https:'&&location.hostname==='rotzbube.github.io'&&(location.pathname==='/rl-mechanics-trainer/speedflip/'||location.pathname==='/rl-mechanics-trainer/speedflip/index.html');
+  const live=location.protocol==='https:'&&location.hostname==='rotzbube.github.io'&&(location.pathname==='/rl-mechanics-trainer/speedflip-lab/'||location.pathname==='/rl-mechanics-trainer/speedflip-lab/index.html');
   if(!live)return;
   // Respect an existing explicit refusal if the previous opt-in version was used.
   try{if(localStorage.getItem('speedflip-lab-analytics-consent-v1')==='deny')return}catch(e){}

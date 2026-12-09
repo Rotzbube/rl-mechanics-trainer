@@ -2,9 +2,9 @@
 
 ## Initial migration
 
-The full tracked file tree of [Speedflip Lab](https://github.com/Rotzbube/speedflip-lab) at commit `5c8f426b19451a1f4e9c9f9ccc573651ca424bc6` was imported under speedflip/. This is a source snapshot, not an import of Git history. The original repository and URL are retained. The trainer logic, shared trainer translations, 3D model, license, animation, styles and generated offline HTML remain byte-identical; only web navigation, web localization, URL-dependent metadata/analytics, and lab documentation were adjusted.
+The full tracked file tree of [Speedflip Lab](https://github.com/Rotzbube/speedflip-lab) at commit `5c8f426b19451a1f4e9c9f9ccc573651ca424bc6` was imported under speedflip-lab/. This is a source snapshot, not an import of Git history. The original repository and URL are retained. The trainer logic, shared trainer translations, 3D model, license, animation, styles and generated offline HTML remain byte-identical; only web navigation, web localization, URL-dependent metadata/analytics, and lab documentation were adjusted.
 
-The repository is deliberately modular: index.html is the hub; speedflip/, walldash/, chaindash/, halfflip/ and wavedash/ are separate labs. shared/css/ contains navigation and hub styling. Future shared input components can be extracted after validating each mechanic. Planned labs are noindex placeholders without trainer implementations.
+The repository is deliberately modular: index.html is the hub; speedflip-lab/, walldash-lab/, chaindash-lab/, halfflip-lab/ and wavedash-lab/ are separate labs. shared/css/ contains navigation and hub styling. Future shared input components can be extracted after validating each mechanic. Planned labs are noindex placeholders without trainer implementations.
 
 ## Hub localization
 
@@ -14,7 +14,11 @@ The hub and planned pages use shared/css/hub.css, shared/js/hub-translations.js 
 
 The homepage uses the same locally hosted Jako Octane GLB and blueprint rendering approach as Speedflip Lab, with an isolated 16-second cinematic loop (jump, longitudinal roll, landing and a slow turntable rotation). The full sequence uses one fixed orthographic scale. The loop pauses when offscreen or hidden; reduced-motion users see a static pose by default. If WebGL is unavailable, the original geometry is rendered as a static Canvas 2D fallback. The original model credit is linked on the homepage. No external model or animation dependency is added.
 
-For full controller illustrations in future labs, use the existing DualShock-style design in `speedflip/index.html` (`#lab-controller`). A neutral static reference is available at `shared/assets/controller.svg`; for live input feedback reuse the original SVG geometry and adapt the highlights. Do not change the existing Speedflip illustration unnecessarily.
+For full controller illustrations in future labs, use the existing DualShock-style design in `speedflip-lab/index.html` (`#lab-controller`). A neutral static reference is available at `shared/assets/controller.svg`; for live input feedback reuse the original SVG geometry and adapt the highlights. Do not change the existing Speedflip illustration unnecessarily.
+
+## URL compatibility
+
+The canonical lab directories are `speedflip-lab/`, `walldash-lab/`, `chaindash-lab/`, `halfflip-lab/` and `wavedash-lab/`. Former short paths contain redirect-only HTML pages (including the old Speedflip offline URL). These retain query strings and fragments when JavaScript is available, with a meta refresh and direct link as fallback. GitHub Pages serves static HTML, so these are client-side redirects, not HTTP 301 responses. Keep them out of the sitemap. The separate original `/speedflip-lab/` website remains unchanged.
 
 ## Local testing
 
@@ -27,10 +31,10 @@ python -m http.server 8080
 Open http://localhost:8080/ and follow all five lab links. Each page must have a working return link. Open Speedflip Lab, check the 3D model, language switching, demo and controller input. Test its offline HTML separately.
 
 ```sh
-node speedflip/scripts/build-offline.mjs --check
+node speedflip-lab/scripts/build-offline.mjs --check
 ```
 
-After changes to shared Speedflip trainer sources, regenerate with node speedflip/scripts/build-offline.mjs. See [Speedflip development notes](speedflip/DEVELOPMENT.md) for scoring details.
+After changes to shared Speedflip trainer sources, regenerate with node speedflip-lab/scripts/build-offline.mjs. See [Speedflip development notes](speedflip-lab/DEVELOPMENT.md) for scoring details.
 
 ## Deployment and cutover
 

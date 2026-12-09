@@ -1,4 +1,4 @@
-/* Homepage Octane: original geometry by Jako, CC BY 4.0.\n * Renderer copied from Speedflip Lab to isolate the established trainer.\n * See speedflip/assets/octane.LICENSE.md. */
+/* Homepage Octane: original geometry by Jako, CC BY 4.0.\n * Renderer copied from Speedflip Lab to isolate the established trainer.\n * See speedflip-lab/assets/octane.LICENSE.md. */
 (()=>{
 'use strict';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -110,7 +110,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=e
 async function load(){
   try{
     if(!ctx)throw Error('Canvas unavailable');
-    const response=await fetch(new URL('speedflip/assets/octane.glb',document.baseURI),{credentials:'omit'});
+    const response=await fetch(new URL('speedflip-lab/assets/octane.glb',document.baseURI),{credentials:'omit'});
     if(!response.ok)throw Error('HTTP '+response.status);
     model=parseOctane(await response.arrayBuffer());scale=fitScale(model);
     try{renderer=makeOctaneGL(model)}catch(e){renderer=makeOctaneCanvas(model);staticOnly=true;paused=true}
