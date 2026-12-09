@@ -31,3 +31,7 @@ python -m http.server 8080
 Open http://localhost:8080/walldash-lab/ and test both methods, both wall sides, controller mapping, timing, language changes (including Arabic RTL), animation, rhythm cue, CSV and return navigation. Open offline.html independently to test the self-contained trainer. The offline build excludes the 3D model, video and external links. Actual controller/game practice is required to validate the coaching targets.
 
 No BakkesMod or game access is required. No official anti-cheat approval is claimed.
+
+## Training library
+
+[Return to RL Mechanics Lab](https://rotzbube.github.io/rl-mechanics-trainer/) | [Speedflip Lab](https://rotzbube.github.io/rl-mechanics-trainer/speedflip-lab/) | [Chain Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/chaindash-lab/) | [Half Flip Lab](https://rotzbube.github.io/rl-mechanics-trainer/halfflip-lab/) | [Wave Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/wavedash-lab/)

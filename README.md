@@ -9,15 +9,15 @@ RL Mechanics Lab is a collection of interactive controller trainers designed to 
 
 ## Training labs
 
-| Lab | Training focus | Status |
+| Lab | Training focus | Standalone trainer |
 | --- | --- | --- |
-| [Speedflip Lab](https://rotzbube.github.io/rl-mechanics-trainer/speedflip-lab/) | Dodge angles, flip cancel timing, jump timing and kickoff inputs | Available |
-| [Wall Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/walldash-lab/) | Alternating stick movements or a held sideways stick with repeated jumps, rhythm and timing | Available (beta) |
-| [Chain Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/chaindash-lab/) | Consecutive dash inputs, directional control and consistent jump timing | In development |
-| [Half Flip Lab](https://rotzbube.github.io/rl-mechanics-trainer/halfflip-lab/) | Backflip, flip cancel and air roll input sequences | In development |
-| [Wave Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/wavedash-lab/) | Dodge direction and jump timing for landing-based acceleration | In development |
+| [Speedflip Lab](https://rotzbube.github.io/rl-mechanics-trainer/speedflip-lab/) | Diagonal dodge, cancel and kickoff timing | [Offline](https://rotzbube.github.io/rl-mechanics-trainer/speedflip-lab/offline.html) |
+| [Wall Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/walldash-lab/) | Alternating or held stick, wall direction and jump rhythm | [Offline](https://rotzbube.github.io/rl-mechanics-trainer/walldash-lab/offline.html) |
+| [Chain Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/chaindash-lab/) | Repeated ground dashes, short hops, directional air roll and powerslide | [Offline](https://rotzbube.github.io/rl-mechanics-trainer/chaindash-lab/offline.html) |
+| [Half Flip Lab](https://rotzbube.github.io/rl-mechanics-trainer/halfflip-lab/) | Backflip, forward cancel, cancel hold and air-roll recovery | [Offline](https://rotzbube.github.io/rl-mechanics-trainer/halfflip-lab/offline.html) |
+| [Wave Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/wavedash-lab/) | Short hop, setup tilt, direction and dodge timing | [Offline](https://rotzbube.github.io/rl-mechanics-trainer/wavedash-lab/offline.html) |
 
-Each lab is dedicated to a specific mechanic. Choose a trainer from the homepage and return to the training library whenever you want to switch mechanics. Labs marked **In development** are not playable yet.
+Each lab is dedicated to a specific mechanic. Choose a trainer from the homepage and return to the training library whenever you want to switch mechanics. All five labs have functional browser-based input practice; the newer coaching profiles are exploratory and require real-controller validation.
 
 ## How to train
 
@@ -28,7 +28,7 @@ Each lab is dedicated to a specific mechanic. Choose a trainer from the homepage
 
 **Second monitor:** Keep the trainer visible while playing Rocket League in Free Play or a training pack. Background controller input depends on your browser, controller and system configuration. If inputs stop updating, refocus the browser and check controller detection.
 
-**Standalone:** Practice with just your controller, without running Rocket League. For offline practice, [download Speedflip Lab as a standalone HTML file](https://rotzbube.github.io/rl-mechanics-trainer/speedflip-lab/offline.html) and open it locally in a compatible desktop browser.
+**Standalone:** Practice with just your controller, without running Rocket League. Download any lab's self-contained offline HTML using its download button or the table above. Open it locally in a compatible desktop browser.
 
 ## Features
 
@@ -41,13 +41,13 @@ The Speedflip Lab includes:
 - Interactive 3D Octane animations, visual controller guides and an embedded tutorial.
 - A self-contained offline trainer.
 
-Wall Dash Lab includes separate alternating-stick and held-stick input trainers, configurable timing and direction targets, live input timelines, session statistics, optional rhythm clicks, synchronized Octane and controller lessons, and a standalone offline trainer. The other labs are still in development.
+Wall Dash, Chain Dash, Half Flip and Wave Dash offer mechanic-specific timing and directional targets, session statistics, live input timelines, CSV export, optional rhythm cues, synchronized schematic Octane and controller lessons, and standalone offline trainers. Chain Dash includes re-hop timing and held powerslide; Half Flip evaluates cancel timing and hold plus directional air-roll input; Wave Dash evaluates forward and mirrored sideways setup and dodge inputs.
 
 ## Languages
 
 English, Deutsch, Français, Español, Português (Brasil), Italiano, العربية, Nederlands, Polski and Türkçe.
 
-The homepage, lab navigation, Speedflip Lab and Wall Dash Lab support all ten languages, including right-to-left layout for Arabic. Your language preference is retained when switching between labs.
+The homepage and all five labs support all ten languages, including right-to-left layout for Arabic. Your language preference is retained when switching between labs.
 
 ## No BakkesMod required
 
