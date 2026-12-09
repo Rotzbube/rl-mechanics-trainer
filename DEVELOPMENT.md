@@ -10,6 +10,12 @@ The repository is deliberately modular: index.html is the hub; speedflip/, walld
 
 The hub and planned pages use shared/css/hub.css, shared/js/hub-translations.js and shared/js/hub.js. English is the static fallback; all ten locales mirror Speedflip Lab. The shared language preference remains `speedflip-lab-language`, so no trainer code or offline build changes are needed. Lab names and schematic identifiers are intentionally kept as consistent brand names. When adding a new lab, add its card and relative link in index.html, localize its description in every locale, and provide a return link. Check desktop, narrow mobile and RTL layouts.
 
+## Homepage Octane and controller artwork
+
+The homepage uses the same locally hosted Jako Octane GLB and blueprint rendering approach as Speedflip Lab, with an isolated 16-second cinematic loop (jump, longitudinal roll, landing and a slow turntable rotation). The full sequence uses one fixed orthographic scale. The loop pauses when offscreen or hidden; reduced-motion users see a static pose by default. If WebGL is unavailable, the original geometry is rendered as a static Canvas 2D fallback. The original model credit is linked on the homepage. No external model or animation dependency is added.
+
+For full controller illustrations in future labs, use the existing DualShock-style design in `speedflip/index.html` (`#lab-controller`). A neutral static reference is available at `shared/assets/controller.svg`; for live input feedback reuse the original SVG geometry and adapt the highlights. Do not change the existing Speedflip illustration unnecessarily.
+
 ## Local testing
 
 Extract the branch ZIP and run from the repository root:
