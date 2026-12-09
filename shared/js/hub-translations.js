@@ -1,6 +1,7 @@
 /* Shared homepage and lab translations. */
 const HUB_STRINGS = {
   "en": {
+    "stall": "Practice stalls with opposite stick and directional air-roll inputs.",
     "language": "Language",
     "github": "GitHub",
     "support": "Support via Ko-fi",
@@ -13,7 +14,7 @@ const HUB_STRINGS = {
     "standalone": "Standalone or second screen",
     "library": "Training library",
     "choose": "Choose your mechanic",
-    "libraryLead": "Five dedicated labs. Choose a mechanic, connect your controller and start training.",
+    "libraryLead": "Six dedicated labs. Choose a mechanic, connect your controller and start training.",
     "available": "Available",
     "planned": "Planned",
     "open": "Open trainer",
@@ -43,6 +44,7 @@ const HUB_STRINGS = {
     "octanePause": "Pause animation"
   },
   "de": {
+    "stall": "Trainiere Stalls mit entgegengesetzten Stick- und Directional-Air-Roll-Eingaben.",
     "language": "Sprache",
     "github": "GitHub",
     "support": "Auf Ko-fi unterstützen",
@@ -55,7 +57,7 @@ const HUB_STRINGS = {
     "standalone": "Eigenständig oder Zweitmonitor",
     "library": "Trainingsbibliothek",
     "choose": "Wähle deine Mechanik",
-    "libraryLead": "Fünf eigenständige Labs. Wähle eine Mechanik, verbinde deinen Controller und starte das Training.",
+    "libraryLead": "Sechs eigenständige Labs. Wähle eine Mechanik, verbinde deinen Controller und starte das Training.",
     "available": "Verfügbar",
     "planned": "Geplant",
     "open": "Trainer öffnen",
@@ -85,6 +87,7 @@ const HUB_STRINGS = {
     "octanePause": "Animation pausieren"
   },
   "fr": {
+    "stall": "Entraîne les stalls avec le stick et l’air roll directionnel opposés.",
     "language": "Langue",
     "github": "GitHub",
     "support": "Soutenir sur Ko-fi",
@@ -97,7 +100,7 @@ const HUB_STRINGS = {
     "standalone": "Seul ou deuxième écran",
     "library": "Bibliothèque d'entraînement",
     "choose": "Choisis ta mécanique",
-    "libraryLead": "Cinq labs dédiés. Choisis une mécanique, connecte ta manette et commence l'entraînement.",
+    "libraryLead": "Six labs dédiés. Choisis une mécanique, connecte ta manette et commence l'entraînement.",
     "available": "Disponible",
     "planned": "Prévu",
     "open": "Ouvrir l'entraîneur",
@@ -127,6 +130,7 @@ const HUB_STRINGS = {
     "octanePause": "Mettre en pause"
   },
   "es": {
+    "stall": "Practica stalls con el stick y el air roll direccional opuestos.",
     "language": "Idioma",
     "github": "GitHub",
     "support": "Apoyar en Ko-fi",
@@ -139,7 +143,7 @@ const HUB_STRINGS = {
     "standalone": "Independiente o segunda pantalla",
     "library": "Biblioteca de entrenamiento",
     "choose": "Elige tu mecánica",
-    "libraryLead": "Cinco labs dedicados. Elige una mecánica, conecta el mando y empieza a entrenar.",
+    "libraryLead": "Seis labs dedicados. Elige una mecánica, conecta el mando y empieza a entrenar.",
     "available": "Disponible",
     "planned": "Previsto",
     "open": "Abrir entrenador",
@@ -169,6 +173,7 @@ const HUB_STRINGS = {
     "octanePause": "Pausar animación"
   },
   "pt-BR": {
+    "stall": "Pratique stalls com o analógico e o air roll direcional em sentidos opostos.",
     "language": "Idioma",
     "github": "GitHub",
     "support": "Apoiar no Ko-fi",
@@ -181,7 +186,7 @@ const HUB_STRINGS = {
     "standalone": "Independente ou segunda tela",
     "library": "Biblioteca de treino",
     "choose": "Escolha sua mecânica",
-    "libraryLead": "Cinco labs dedicados. Escolha uma mecânica, conecte o controle e comece a treinar.",
+    "libraryLead": "Seis labs dedicados. Escolha uma mecânica, conecte o controle e comece a treinar.",
     "available": "Disponível",
     "planned": "Planejado",
     "open": "Abrir treinador",
@@ -211,6 +216,7 @@ const HUB_STRINGS = {
     "octanePause": "Pausar animação"
   },
   "it": {
+    "stall": "Allenati negli stall con stick e air roll direzionale opposti.",
     "language": "Lingua",
     "github": "GitHub",
     "support": "Sostieni su Ko-fi",
@@ -223,7 +229,7 @@ const HUB_STRINGS = {
     "standalone": "Autonomo o secondo schermo",
     "library": "Libreria di allenamento",
     "choose": "Scegli la tua meccanica",
-    "libraryLead": "Cinque lab dedicati. Scegli una meccanica, collega il controller e inizia ad allenarti.",
+    "libraryLead": "Sei lab dedicati. Scegli una meccanica, collega il controller e inizia ad allenarti.",
     "available": "Disponibile",
     "planned": "Previsto",
     "open": "Apri trainer",
@@ -253,6 +259,7 @@ const HUB_STRINGS = {
     "octanePause": "Pausa animazione"
   },
   "ar": {
+    "stall": "تدرّب على Stall باستخدام العصا والدوران الهوائي الاتجاهي في اتجاهين متعاكسين.",
     "language": "اللغة",
     "github": "GitHub",
     "support": "ادعم عبر Ko-fi",
@@ -265,7 +272,7 @@ const HUB_STRINGS = {
     "standalone": "مستقل أو شاشة ثانية",
     "library": "مكتبة التدريب",
     "choose": "اختر المهارة",
-    "libraryLead": "خمسة مختبرات مخصصة. اختر مهارة وصِل وحدة التحكم وابدأ التدريب.",
+    "libraryLead": "ستة مختبرات مخصصة. اختر مهارة وصِل وحدة التحكم وابدأ التدريب.",
     "available": "متاح",
     "planned": "مخطط له",
     "open": "افتح المدرب",
@@ -295,6 +302,7 @@ const HUB_STRINGS = {
     "octanePause": "إيقاف الحركة مؤقتًا"
   },
   "nl": {
+    "stall": "Oefen stalls met tegengestelde stick- en directionele air-roll-inputs.",
     "language": "Taal",
     "github": "GitHub",
     "support": "Steun via Ko-fi",
@@ -307,7 +315,7 @@ const HUB_STRINGS = {
     "standalone": "Zelfstandig of tweede scherm",
     "library": "Trainingsbibliotheek",
     "choose": "Kies je mechanic",
-    "libraryLead": "Vijf aparte labs. Kies een mechanic, sluit je controller aan en begin met trainen.",
+    "libraryLead": "Zes aparte labs. Kies een mechanic, sluit je controller aan en begin met trainen.",
     "available": "Beschikbaar",
     "planned": "Gepland",
     "open": "Open trainer",
@@ -337,6 +345,7 @@ const HUB_STRINGS = {
     "octanePause": "Animatie pauzeren"
   },
   "pl": {
+    "stall": "Ćwicz stalle z przeciwnymi kierunkami drążka i directional air roll.",
     "language": "Język",
     "github": "GitHub",
     "support": "Wesprzyj na Ko-fi",
@@ -349,7 +358,7 @@ const HUB_STRINGS = {
     "standalone": "Samodzielnie lub drugi ekran",
     "library": "Biblioteka treningów",
     "choose": "Wybierz mechanikę",
-    "libraryLead": "Pięć osobnych labów. Wybierz mechanikę, podłącz kontroler i zacznij trening.",
+    "libraryLead": "Sześć osobnych labów. Wybierz mechanikę, podłącz kontroler i zacznij trening.",
     "available": "Dostępny",
     "planned": "Planowany",
     "open": "Otwórz trener",
@@ -379,6 +388,7 @@ const HUB_STRINGS = {
     "octanePause": "Wstrzymaj animację"
   },
   "tr": {
+    "stall": "Zıt çubuk ve yönlü air roll girdileriyle stall çalış.",
     "language": "Dil",
     "github": "GitHub",
     "support": "Ko-fi üzerinden destekle",
@@ -391,7 +401,7 @@ const HUB_STRINGS = {
     "standalone": "Tek başına veya ikinci ekran",
     "library": "Antrenman kütüphanesi",
     "choose": "Mekaniğini seç",
-    "libraryLead": "Beş özel lab. Bir mekanik seç, kontrolcünü bağla ve antrenmana başla.",
+    "libraryLead": "Altı özel lab. Bir mekanik seç, kontrolcünü bağla ve antrenmana başla.",
     "available": "Kullanılabilir",
     "planned": "Planlanıyor",
     "open": "Antrenörü aç",

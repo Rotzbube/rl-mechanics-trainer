@@ -84,7 +84,7 @@ const previewToggle=document.getElementById('lab-previews-toggle');
 const previews=[...document.querySelectorAll('canvas[data-mechanic-preview]')].map(canvas=>({
  canvas,draw:window.RLMechanicPreviews?.[canvas.dataset.mechanicPreview],visible:!('IntersectionObserver' in window),elapsed:0,ready:false,failed:false
 }));
-const stillTimes={speedflip:2500,walldash:1800,chaindash:700,halfflip:3900,wavedash:2600};
+const stillTimes={speedflip:2500,walldash:1800,chaindash:700,halfflip:3900,wavedash:2600,stall:3600};
 let previewPaused=reduced.matches,previewFrame=0,previewLast=null;
 function paintPreview(entry,still=false){
  if(!renderer||!entry.draw||entry.failed)return;

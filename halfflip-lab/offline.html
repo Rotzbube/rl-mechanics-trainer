@@ -12,6 +12,14 @@
 /* Home-only Octane viewport; keep hero proportions and cards unchanged. */
 .octane-art{position:relative;justify-content:space-between;overflow:hidden}.octane-stage{position:relative;display:grid;place-items:center;min-height:0;flex:1;align-content:center}.octane-stage canvas{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;opacity:0;filter:drop-shadow(0 0 7px #368aff55)}.octane-stage canvas.is-ready{opacity:1}.octane-status{position:absolute;inset:50% 12px auto;text-align:center;transform:translateY(-50%);color:#afc3d9;font-size:12px}.octane-status[hidden]{display:none}.octane-caption{align-items:center;flex-wrap:wrap;margin-top:8px}.octane-caption a{color:#82a8ca;text-decoration:none}.octane-caption a:hover{text-decoration:underline}.octane-toggle{font:600 10px/1.3 system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#b8d5eb;background:#142338;border:1px solid #365674;border-radius:6px;padding:5px 8px;cursor:pointer}.octane-toggle:focus-visible{outline:2px solid #54d7f0;outline-offset:3px}.octane-toggle:disabled{opacity:.55;cursor:default}@media(max-width:580px){.octane-stage canvas{max-height:220px}.octane-stage{min-height:180px}.octane-art{padding:10px 18px}}
 
+/* Home card motion previews: keep the original diagrams as a no-JS/model-error fallback. */
+.lab-diagram.mechanic-preview{aspect-ratio:16/9;min-height:0;width:100%}
+.mechanic-preview>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
+.mechanic-preview>canvas.is-ready{opacity:1}
+.mechanic-preview.is-ready>svg,.mechanic-preview.is-ready>span{visibility:hidden}
+.preview-toggle{margin-top:10px;font-size:.8rem}
+.preview-toggle:disabled{opacity:.55;cursor:default}
+
 /* Same palette and blueprint cards as Speedflip Lab; compact repeated-input dashboard. */
 .wd-hero{margin:0 0 20px}.wd-hero h1{max-width:none}.wd-hero canvas,.wd-lesson canvas{width:100%;height:auto;display:block;max-height:300px;object-fit:contain;filter:drop-shadow(0 0 7px #368aff40)}.wd-hero .hero-art a{color:#82a8ca}.wd-panel{background:linear-gradient(145deg,#172231,#111925);border:1px solid #2a405a;border-radius:16px;padding:18px;min-width:0}.wd-panel h3{font-size:16px;margin:0 0 12px}.wd-panel p{color:#b4c5d7;font-size:14px}.wd-connection{font-size:13px;color:#ffd078;margin-top:8px}.wd-connection.good,.good{color:#57e4a8!important}.bad{color:#ff7788!important}.wd-controls{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}.wd-field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#a6bad0;min-width:0}.wd-field input,.wd-field select{font:inherit;color:#edf5ff;background:#0d1521;border:1px solid #36516d;border-radius:8px;padding:9px;min-height:40px;width:100%;max-width:100%}.wd-controls .wd-field{flex:1 1 180px}.wd-guide{flex:2 1 290px}.wd-layout{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.3fr);gap:12px}.wd-stick-svg{display:block;width:min(100%,290px);margin:auto}.wd-live,.wd-metric-grid,.wd-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wd-live>div,.wd-metric,.wd-stat{background:#0d1521;border:1px solid #28374b;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0;color:#9cacc1;font-size:12px;overflow-wrap:anywhere}.wd-live b,.wd-metric b,.wd-stat b{font:650 clamp(16px,2.1vw,25px)/1.3 ui-monospace,Consolas,monospace;color:#edf5ff}.wd-metric small{color:#9cacc1}.wd-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}.wd-verdict{background:#0d1828;border:1px solid #324a60;border-radius:10px;padding:10px;color:#54d7f0;font-weight:700;min-height:43px}.wd-timeline,.wd-settings,.wd-rhythm,.wd-privacy{margin-top:12px}.wd-timeline svg{width:100%;max-height:155px;display:block;background:#0d1521;border-radius:8px;direction:ltr}.wd-timeline-labels{display:flex;gap:16px;color:#9cacc1;font-size:12px;direction:ltr}.wd-timeline-labels span:first-child{color:#54d7f0}.wd-timeline-labels span:last-child{color:#57e4a8}.wd-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.wd-actions button,.wd-rhythm button,.wd-settings button{cursor:pointer}.wd-rhythm{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.wd-rhythm>div{flex:1 1 250px}.wd-settings summary{font-weight:700;cursor:pointer}.wd-settings-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}.wd-check{display:flex;align-items:center;gap:8px;color:#a6bad0;font-size:12px}.wd-limit{color:#a6bad0;font-size:13px;margin:12px 0}.wd-guide-cards,.wd-lesson{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.wd-visual-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:11px ui-monospace,monospace;color:#82a8ca}.wd-lesson canvas,.wd-lesson svg{display:block;width:100%;height:auto;max-height:270px;object-fit:contain;direction:ltr}.wd-lesson input[type=range]{width:100%;accent-color:#54d7f0;margin-top:14px;direction:ltr}.wd-video{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.wd-video h3{margin:0}.wd-video iframe{display:block;flex:1 1 100%;width:100%;aspect-ratio:16/9;border:0;border-radius:9px;min-height:200px}.wd-privacy p+p{margin-top:8px}.wd-panel button:disabled{opacity:.5;cursor:default}.wd-panel button:focus-visible,.wd-field input:focus-visible,.wd-panel summary:focus-visible{outline:2px solid #54d7f0;outline-offset:3px}[dir=rtl] .wd-stick-svg{direction:ltr}@media(max-width:850px){.wd-layout,.wd-lesson{grid-template-columns:1fr}.wd-settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.wd-guide-cards{grid-template-columns:1fr}.wd-panel{padding:13px}.wd-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wd-live b{font-size:15px}.wd-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wd-hero canvas{max-height:200px}}
 
@@ -29,6 +37,7 @@
 </main><script>/* Shared homepage and lab translations. */
 const HUB_STRINGS = {
   "en": {
+    "stall": "Practice stalls with opposite stick and directional air-roll inputs.",
     "language": "Language",
     "github": "GitHub",
     "support": "Support via Ko-fi",
@@ -41,7 +50,7 @@ const HUB_STRINGS = {
     "standalone": "Standalone or second screen",
     "library": "Training library",
     "choose": "Choose your mechanic",
-    "libraryLead": "Five dedicated labs. Choose a mechanic, connect your controller and start training.",
+    "libraryLead": "Six dedicated labs. Choose a mechanic, connect your controller and start training.",
     "available": "Available",
     "planned": "Planned",
     "open": "Open trainer",
@@ -71,6 +80,7 @@ const HUB_STRINGS = {
     "octanePause": "Pause animation"
   },
   "de": {
+    "stall": "Trainiere Stalls mit entgegengesetzten Stick- und Directional-Air-Roll-Eingaben.",
     "language": "Sprache",
     "github": "GitHub",
     "support": "Auf Ko-fi unterstützen",
@@ -83,7 +93,7 @@ const HUB_STRINGS = {
     "standalone": "Eigenständig oder Zweitmonitor",
     "library": "Trainingsbibliothek",
     "choose": "Wähle deine Mechanik",
-    "libraryLead": "Fünf eigenständige Labs. Wähle eine Mechanik, verbinde deinen Controller und starte das Training.",
+    "libraryLead": "Sechs eigenständige Labs. Wähle eine Mechanik, verbinde deinen Controller und starte das Training.",
     "available": "Verfügbar",
     "planned": "Geplant",
     "open": "Trainer öffnen",
@@ -113,6 +123,7 @@ const HUB_STRINGS = {
     "octanePause": "Animation pausieren"
   },
   "fr": {
+    "stall": "Entraîne les stalls avec le stick et l’air roll directionnel opposés.",
     "language": "Langue",
     "github": "GitHub",
     "support": "Soutenir sur Ko-fi",
@@ -125,7 +136,7 @@ const HUB_STRINGS = {
     "standalone": "Seul ou deuxième écran",
     "library": "Bibliothèque d'entraînement",
     "choose": "Choisis ta mécanique",
-    "libraryLead": "Cinq labs dédiés. Choisis une mécanique, connecte ta manette et commence l'entraînement.",
+    "libraryLead": "Six labs dédiés. Choisis une mécanique, connecte ta manette et commence l'entraînement.",
     "available": "Disponible",
     "planned": "Prévu",
     "open": "Ouvrir l'entraîneur",
@@ -155,6 +166,7 @@ const HUB_STRINGS = {
     "octanePause": "Mettre en pause"
   },
   "es": {
+    "stall": "Practica stalls con el stick y el air roll direccional opuestos.",
     "language": "Idioma",
     "github": "GitHub",
     "support": "Apoyar en Ko-fi",
@@ -167,7 +179,7 @@ const HUB_STRINGS = {
     "standalone": "Independiente o segunda pantalla",
     "library": "Biblioteca de entrenamiento",
     "choose": "Elige tu mecánica",
-    "libraryLead": "Cinco labs dedicados. Elige una mecánica, conecta el mando y empieza a entrenar.",
+    "libraryLead": "Seis labs dedicados. Elige una mecánica, conecta el mando y empieza a entrenar.",
     "available": "Disponible",
     "planned": "Previsto",
     "open": "Abrir entrenador",
@@ -197,6 +209,7 @@ const HUB_STRINGS = {
     "octanePause": "Pausar animación"
   },
   "pt-BR": {
+    "stall": "Pratique stalls com o analógico e o air roll direcional em sentidos opostos.",
     "language": "Idioma",
     "github": "GitHub",
     "support": "Apoiar no Ko-fi",
@@ -209,7 +222,7 @@ const HUB_STRINGS = {
     "standalone": "Independente ou segunda tela",
     "library": "Biblioteca de treino",
     "choose": "Escolha sua mecânica",
-    "libraryLead": "Cinco labs dedicados. Escolha uma mecânica, conecte o controle e comece a treinar.",
+    "libraryLead": "Seis labs dedicados. Escolha uma mecânica, conecte o controle e comece a treinar.",
     "available": "Disponível",
     "planned": "Planejado",
     "open": "Abrir treinador",
@@ -239,6 +252,7 @@ const HUB_STRINGS = {
     "octanePause": "Pausar animação"
   },
   "it": {
+    "stall": "Allenati negli stall con stick e air roll direzionale opposti.",
     "language": "Lingua",
     "github": "GitHub",
     "support": "Sostieni su Ko-fi",
@@ -251,7 +265,7 @@ const HUB_STRINGS = {
     "standalone": "Autonomo o secondo schermo",
     "library": "Libreria di allenamento",
     "choose": "Scegli la tua meccanica",
-    "libraryLead": "Cinque lab dedicati. Scegli una meccanica, collega il controller e inizia ad allenarti.",
+    "libraryLead": "Sei lab dedicati. Scegli una meccanica, collega il controller e inizia ad allenarti.",
     "available": "Disponibile",
     "planned": "Previsto",
     "open": "Apri trainer",
@@ -281,6 +295,7 @@ const HUB_STRINGS = {
     "octanePause": "Pausa animazione"
   },
   "ar": {
+    "stall": "تدرّب على Stall باستخدام العصا والدوران الهوائي الاتجاهي في اتجاهين متعاكسين.",
     "language": "اللغة",
     "github": "GitHub",
     "support": "ادعم عبر Ko-fi",
@@ -293,7 +308,7 @@ const HUB_STRINGS = {
     "standalone": "مستقل أو شاشة ثانية",
     "library": "مكتبة التدريب",
     "choose": "اختر المهارة",
-    "libraryLead": "خمسة مختبرات مخصصة. اختر مهارة وصِل وحدة التحكم وابدأ التدريب.",
+    "libraryLead": "ستة مختبرات مخصصة. اختر مهارة وصِل وحدة التحكم وابدأ التدريب.",
     "available": "متاح",
     "planned": "مخطط له",
     "open": "افتح المدرب",
@@ -323,6 +338,7 @@ const HUB_STRINGS = {
     "octanePause": "إيقاف الحركة مؤقتًا"
   },
   "nl": {
+    "stall": "Oefen stalls met tegengestelde stick- en directionele air-roll-inputs.",
     "language": "Taal",
     "github": "GitHub",
     "support": "Steun via Ko-fi",
@@ -335,7 +351,7 @@ const HUB_STRINGS = {
     "standalone": "Zelfstandig of tweede scherm",
     "library": "Trainingsbibliotheek",
     "choose": "Kies je mechanic",
-    "libraryLead": "Vijf aparte labs. Kies een mechanic, sluit je controller aan en begin met trainen.",
+    "libraryLead": "Zes aparte labs. Kies een mechanic, sluit je controller aan en begin met trainen.",
     "available": "Beschikbaar",
     "planned": "Gepland",
     "open": "Open trainer",
@@ -365,6 +381,7 @@ const HUB_STRINGS = {
     "octanePause": "Animatie pauzeren"
   },
   "pl": {
+    "stall": "Ćwicz stalle z przeciwnymi kierunkami drążka i directional air roll.",
     "language": "Język",
     "github": "GitHub",
     "support": "Wesprzyj na Ko-fi",
@@ -377,7 +394,7 @@ const HUB_STRINGS = {
     "standalone": "Samodzielnie lub drugi ekran",
     "library": "Biblioteka treningów",
     "choose": "Wybierz mechanikę",
-    "libraryLead": "Pięć osobnych labów. Wybierz mechanikę, podłącz kontroler i zacznij trening.",
+    "libraryLead": "Sześć osobnych labów. Wybierz mechanikę, podłącz kontroler i zacznij trening.",
     "available": "Dostępny",
     "planned": "Planowany",
     "open": "Otwórz trener",
@@ -407,6 +424,7 @@ const HUB_STRINGS = {
     "octanePause": "Wstrzymaj animację"
   },
   "tr": {
+    "stall": "Zıt çubuk ve yönlü air roll girdileriyle stall çalış.",
     "language": "Dil",
     "github": "GitHub",
     "support": "Ko-fi üzerinden destekle",
@@ -419,7 +437,7 @@ const HUB_STRINGS = {
     "standalone": "Tek başına veya ikinci ekran",
     "library": "Antrenman kütüphanesi",
     "choose": "Mekaniğini seç",
-    "libraryLead": "Beş özel lab. Bir mekanik seç, kontrolcünü bağla ve antrenmana başla.",
+    "libraryLead": "Altı özel lab. Bir mekanik seç, kontrolcünü bağla ve antrenmana başla.",
     "available": "Kullanılabilir",
     "planned": "Planlanıyor",
     "open": "Antrenörü aç",
@@ -466,6 +484,11 @@ const HUB_STRINGS = {
 /* Shared ground-mechanic locale dictionary. */
 const GROUND_STRINGS = {
   "en": {
+    "stallGuide": "Jump and release. Hold your chosen directional air roll and push the stick fully to the opposite side, then press jump again while both inputs are active.",
+    "stallRoll": "Selected air roll only",
+    "stallMagnitude": "Stick magnitude",
+    "stallReady": "Both inputs active",
+    "stallLimit": "Practice targets only. The browser checks inputs, not whether the car stalls in the game.",
     "start": "Start training",
     "connect": "Connect controller and press a button",
     "connected": "Controller connected",
@@ -546,6 +569,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide pressed"
   },
   "de": {
+    "stallGuide": "Springe und lasse die Sprungtaste los. Halte den gewählten Directional Air Roll und drücke den Stick vollständig zur Gegenseite. Drücke erneut Springen, während beide Eingaben aktiv sind.",
+    "stallRoll": "Nur gewählter Air Roll",
+    "stallMagnitude": "Stick-Auslenkung",
+    "stallReady": "Beide Eingaben aktiv",
+    "stallLimit": "Nur Trainingsziele. Der Browser prüft Eingaben, nicht ob das Auto im Spiel tatsächlich einen Stall ausführt.",
     "start": "Training starten",
     "connect": "Controller verbinden und Taste drücken",
     "connected": "Controller verbunden",
@@ -626,6 +654,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide gedrückt"
   },
   "fr": {
+    "stallGuide": "Saute et relâche. Maintiens l’air roll directionnel choisi, pousse le stick à fond du côté opposé, puis saute à nouveau pendant que les deux entrées sont actives.",
+    "stallRoll": "Air roll choisi uniquement",
+    "stallMagnitude": "Amplitude du stick",
+    "stallReady": "Deux entrées actives",
+    "stallLimit": "Objectifs d’entraînement uniquement. Le navigateur vérifie les entrées, pas le stall dans le jeu.",
     "start": "Commencer",
     "connect": "Connecte une manette et appuie sur un bouton",
     "connected": "Manette connectée",
@@ -706,6 +739,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide appuyé"
   },
   "es": {
+    "stallGuide": "Salta y suelta. Mantén el air roll direccional elegido y mueve el stick completamente al lado contrario. Pulsa salto otra vez con ambas entradas activas.",
+    "stallRoll": "Solo air roll elegido",
+    "stallMagnitude": "Magnitud del stick",
+    "stallReady": "Ambas entradas activas",
+    "stallLimit": "Solo objetivos de práctica. El navegador verifica las entradas, no el stall en el juego.",
     "start": "Iniciar entrenamiento",
     "connect": "Conecta el mando y pulsa un botón",
     "connected": "Mando conectado",
@@ -786,6 +824,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide pulsado"
   },
   "pt-BR": {
+    "stallGuide": "Pule e solte. Segure o air roll direcional escolhido e mova o analógico totalmente para o lado oposto. Pule novamente com as duas entradas ativas.",
+    "stallRoll": "Apenas air roll escolhido",
+    "stallMagnitude": "Magnitude do analógico",
+    "stallReady": "Duas entradas ativas",
+    "stallLimit": "Apenas metas de prática. O navegador verifica entradas, não o stall no jogo.",
     "start": "Iniciar treino",
     "connect": "Conecte o controle e pressione um botão",
     "connected": "Controle conectado",
@@ -866,6 +909,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide pressionado"
   },
   "it": {
+    "stallGuide": "Salta e rilascia. Tieni premuto l’air roll direzionale scelto e spingi lo stick completamente dal lato opposto. Salta di nuovo con entrambi gli input attivi.",
+    "stallRoll": "Solo air roll scelto",
+    "stallMagnitude": "Ampiezza dello stick",
+    "stallReady": "Entrambi gli input attivi",
+    "stallLimit": "Solo obiettivi di allenamento. Il browser verifica gli input, non lo stall in gioco.",
     "start": "Inizia allenamento",
     "connect": "Collega il controller e premi un pulsante",
     "connected": "Controller connesso",
@@ -946,6 +994,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide premuto"
   },
   "ar": {
+    "stallGuide": "اقفز ثم حرّر الزر. اضغط باستمرار على زر الدوران الهوائي الاتجاهي المختار وحرّك العصا بالكامل للجهة المعاكسة، ثم اقفز مجددًا بينما الإدخالان نشطان.",
+    "stallRoll": "الدوران المختار فقط",
+    "stallMagnitude": "مقدار إزاحة العصا",
+    "stallReady": "الإدخالان نشطان",
+    "stallLimit": "أهداف تدريبية فقط. يفحص المتصفح الإدخالات وليس حدوث Stall فعلي في اللعبة.",
     "start": "ابدأ التدريب",
     "connect": "صِل وحدة التحكم واضغط زرًا",
     "connected": "وحدة التحكم متصلة",
@@ -1026,6 +1079,11 @@ const GROUND_STRINGS = {
     "slideActive": "الانزلاق مضغوط"
   },
   "nl": {
+    "stallGuide": "Spring en laat los. Houd de gekozen directionele air roll vast, duw de stick helemaal naar de andere kant en druk opnieuw op springen terwijl beide inputs actief zijn.",
+    "stallRoll": "Alleen gekozen air roll",
+    "stallMagnitude": "Stickuitslag",
+    "stallReady": "Beide inputs actief",
+    "stallLimit": "Alleen oefendoelen. De browser controleert inputs, niet of de auto in het spel stalt.",
     "start": "Start training",
     "connect": "Sluit controller aan en druk op een knop",
     "connected": "Controller verbonden",
@@ -1106,6 +1164,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide ingedrukt"
   },
   "pl": {
+    "stallGuide": "Skocz i puść przycisk. Przytrzymaj wybrany directional air roll, wychyl drążek całkowicie w przeciwną stronę i ponownie naciśnij skok, gdy oba wejścia są aktywne.",
+    "stallRoll": "Tylko wybrany air roll",
+    "stallMagnitude": "Wychylenie drążka",
+    "stallReady": "Oba wejścia aktywne",
+    "stallLimit": "Tylko cele treningowe. Przeglądarka sprawdza wejścia, nie wykonanie stalla w grze.",
     "start": "Rozpocznij trening",
     "connect": "Podłącz kontroler i naciśnij przycisk",
     "connected": "Kontroler podłączony",
@@ -1186,6 +1249,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide wciśnięty"
   },
   "tr": {
+    "stallGuide": "Zıpla ve bırak. Seçtiğin yönlü air roll tuşunu basılı tut, çubuğu tamamen zıt tarafa it ve iki girdi de etkinken tekrar zıpla.",
+    "stallRoll": "Yalnızca seçilen air roll",
+    "stallMagnitude": "Çubuk büyüklüğü",
+    "stallReady": "İki girdi de etkin",
+    "stallLimit": "Yalnızca antrenman hedefleri. Tarayıcı girdileri kontrol eder, oyunda stall gerçekleştiğini doğrulamaz.",
     "start": "Antrenmana başla",
     "connect": "Kontrolcü bağla ve bir düğmeye bas",
     "connected": "Kontrolcü bağlı",
@@ -1269,20 +1337,20 @@ const GROUND_STRINGS = {
 
 /* Ground mechanic input drills. Timings are adjustable coaching presets, not physics. */
 const GroundLab=(()=>{
- const profiles={half:{min:60,max:400,hold:90,angle:25,cancelMin:20,cancelMax:250,cancelHold:100,finishMax:1200},wave:{min:180,max:650,hold:65,angle:30},chain:{min:120,max:500,hold:60,angle:25,rehopMax:100}};
+ const profiles={stall:{min:100,max:1200,hold:250,angle:10},half:{min:60,max:400,hold:90,angle:25,cancelMin:20,cancelMax:250,cancelHold:100,finishMax:1200},wave:{min:180,max:650,hold:65,angle:30},chain:{min:120,max:500,hold:60,angle:25,rehopMax:100}};
  const clamp=(v,d,min,max,integer=false)=>Math.max(min,Math.min(max,Number.isFinite(v)?(integer?Math.round(v):v):d));
  function config(kind,raw={}){
   if(!Object.hasOwn(profiles,kind))throw Error('Unknown drill');
   raw=raw&&typeof raw==='object'?raw:{};const p=profiles[kind],c={kind,side:raw.side===-1?-1:raw.side===0&&kind==='wave'?0:kind==='wave'&&raw.side!==1?0:1};
   for(const [k,min,max,d] of [['jump',0,63,0],['reset',-1,63,-1],['rollLeft',0,63,4],['rollRight',0,63,5],['slide',0,63,2],['axisX',0,15,0],['axisY',0,15,1]])c[k]=clamp(raw[k],d,min,max,true);
-  if(c.reset===c.jump)c.reset=-1;if(c.axisX===c.axisY)c.axisY=c.axisX===0?1:0;c.invertY=raw.invertY===true;c.deadzone=clamp(raw.deadzone,.05,0,.5);c.dodge=clamp(raw.dodge,.5,.1,1);
+  if(c.reset===c.jump)c.reset=-1;if(c.axisX===c.axisY)c.axisY=c.axisX===0?1:0;c.invertY=raw.invertY===true;c.deadzone=clamp(raw.deadzone,.05,0,.5);c.dodge=clamp(raw.dodge,kind==='stall'?.8:.5,.1,1);
   c.min=clamp(raw.min,p.min,5,1200);c.max=clamp(raw.max,p.max,c.min,1500);c.hold=clamp(raw.hold,p.hold,5,300);c.angle=clamp(raw.angle,p.angle,5,44);
   if(kind==='half'){c.cancelMin=clamp(raw.cancelMin,p.cancelMin,0,500);c.cancelMax=clamp(raw.cancelMax,p.cancelMax,c.cancelMin,700);c.cancelHold=clamp(raw.cancelHold,p.cancelHold,20,500);c.finishMax=clamp(raw.finishMax,p.finishMax,Math.max(c.cancelMax+c.cancelHold,200),2000)}
   if(kind==='chain')c.rehopMax=clamp(raw.rehopMax,p.rehopMax,15,300);
   return c
  }
  function angle(x,y,c){return Math.hypot(x,y)>c.deadzone?Math.atan2(x,-y)*180/Math.PI:null}
- function center(c){return c.kind==='half'?180:c.kind==='chain'?c.side*45:c.side*90}
+ function center(c){return c.kind==='half'?180:c.kind==='chain'?c.side*45:c.kind==='stall'?-c.side*90:c.side*90}
  function distance(a,b){return Math.abs(((a-b+540)%360)-180)}
  function target(s,c){const a=angle(s.x,s.y,c);return a!==null&&Math.hypot(s.x,s.y)>=Math.max(c.deadzone,c.dodge)&&distance(a,center(c))<=c.angle}
  function forward(s,c){return s.y<=-Math.max(c.dodge,c.deadzone)&&Math.abs(s.x)<=.45}
@@ -1325,6 +1393,11 @@ const GroundLab=(()=>{
    if(this.phase==='ready'){this.begin(s);return null}
    const f=this.first,interval=s.t-f.t,hold=f.release===null?null:f.release-f.t;
    const row={interval,hold,release:f.release===null?null:s.t-f.release,angle:angle(s.x,s.y,c),timing:interval>=c.min&&interval<=c.max,shortHold:hold!==null&&hold<=c.hold,dir:target(s,c)};
+   if(c.kind==='stall'){
+    const rollOk=roll(s,c.side)&&!roll(s,-c.side)&&c.jump!==(c.side<0?c.rollLeft:c.rollRight)&&c.rollLeft!==c.rollRight;
+    const magnitude=Math.hypot(s.x,s.y);
+    const r=this.record({...row,rollOk:!!rollOk,magnitude,hit:row.timing&&row.shortHold&&row.dir&&!!rollOk});this.clearAttempt();return r
+   }
    if(c.kind==='half'){this.phase='recover';this.dash={t:s.t,row,cancelAt:null,run:null,longest:0,rollAt:null};return null}
    const slide=c.kind==='chain'?f.slide:null,tilt=f.tilt,rehop=f.rehop,rehopOk=f.rehopOk;
    const r=this.record({...row,tilt,slide,rehop,rehopOk,hit:row.timing&&row.shortHold&&row.dir&&tilt&&(c.kind!=='chain'||slide&&rehopOk!==false)});
@@ -1364,25 +1437,27 @@ select.addEventListener('change',lang);window.addEventListener('pageshow',lang);
 $('direction').addEventListener('change',change);$('lesson-direction')?.addEventListener('change',()=>{$('direction').value=$('lesson-direction').value;change()});
 for(const k of fields)$('cfg-'+k).addEventListener('change',change);
 $('clear').addEventListener('click',()=>{reset();draw()});$('defaults').addEventListener('click',()=>{c=GroundLab.config(kind);reset();save();write();draw();restartRhythm()});
-$('csv').addEventListener('click',()=>{const cols=['n','kind','side','interval','hold','release','angle','timing','shortHold','dir','cancel','holdCancel','rollDelay','cancelOk','sustainOk','rollOk','tilt','slide','rehop','rehopOk','hit'];const data=[cols.join(','),...engine.rows.map(r=>cols.map(k=>r[k]??'').join(','))].join('\n');const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=kind+'-lab.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('csv').addEventListener('click',()=>{const cols=['n','kind','side','interval','hold','release','angle','timing','shortHold','dir','cancel','holdCancel','rollDelay','cancelOk','sustainOk','rollOk','tilt','slide','rehop','rehopOk','hit',...(kind==='stall'?['magnitude']:[])];const data=[cols.join(','),...engine.rows.map(r=>cols.map(k=>r[k]??'').join(','))].join('\n');const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=kind+'-lab.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 function draw(){
  const s=lastSample??{x:0,y:0,jump:false},r=engine.last,stats=engine.stats,mag=Math.max(1,Math.hypot(s.x,s.y));$('stick-dot').setAttribute('cx',150+130*s.x/mag);$('stick-dot').setAttribute('cy',150+130*s.y/mag);$('stick-dot').setAttribute('fill',GroundLab.target(s,c)?'#57e4a8':'#54d7f0');
  show('live-angle',fmt(GroundLab.angle(s.x,s.y,c),'°'));show('live-jump',tr(s.jump?'press':'off'));show('live-rate',fmt(rate,' Hz'));
+ if(kind==='stall'){const rollOk=!!(c.side<0?s.rollLeft:s.rollRight)&&!(c.side<0?s.rollRight:s.rollLeft)&&c.rollLeft!==c.rollRight&&c.jump!==(c.side<0?c.rollLeft:c.rollRight);mark('live-roll',yes(rollOk),rollOk);mark('live-ready',yes(rollOk&&GroundLab.target(s,c)),rollOk&&GroundLab.target(s,c));}
  show('conn',tr(active===null?'connect':'connected'));$('conn').classList.toggle('good',active!==null);
  mark('m-interval',fmt(r?.interval,' ms'),r?.timing);mark('m-hold',fmt(r?.hold,' ms'),r?.shortHold);mark('m-release',fmt(r?.release,' ms'));mark('m-angle',fmt(r?.angle,'°'),r?.dir);
  mark('m-cancel',fmt(r?.cancel,' ms'),r?.cancelOk);mark('m-sustain',fmt(r?.holdCancel,' ms'),r?.sustainOk);mark('m-roll',fmt(r?.rollDelay,' ms'),r?.rollOk);mark('m-tilt',yes(r?.tilt),r?.tilt);mark('m-slide',yes(r?.slide),r?.slide);mark('m-rehop',fmt(r?.rehop,' ms'),r?.rehopOk??undefined);
+ if(kind==='stall'){mark('m-stall-roll',yes(r?.rollOk),r?.rollOk);mark('m-magnitude',r?fmt(r.magnitude*100,'%'):'—',r? r.magnitude>=Math.max(c.dodge,c.deadzone):undefined);}
  const pending=engine.phase==='recover'||engine.phase==='hop';mark('verdict',tr(pending?(engine.phase==='recover'?'waitRecovery':'setup'):!r?'waiting':r.hit?'hit':'miss'),pending?undefined:r?.hit);
  for(const [k,v] of Object.entries({streak:stats.streak,best:stats.best,average:fmt(stats.avg,' ms'),jitter:fmt(stats.jitter,' ms'),accuracy:fmt(stats.accuracy,'%'),count:stats.total}))show('s-'+k,v);
  const now=performance.now();trace=trace.filter(v=>v.t>=now-2000);
  const line=fn=>trace.map((v,i)=>(i?'L':'M')+(70+Math.max(0,Math.min(1,(v.t-now+2000)/2000))*630).toFixed(1)+' '+fn(v).toFixed(1)).join(' ');
- $('trace-stick').setAttribute('d',line(v=>42-v.x*25));$('trace-y').setAttribute('d',line(v=>42-v.y*25));$('trace-jump').setAttribute('d',line(v=>v.jump?86:115));$('trace-roll').setAttribute('d',line(v=>v.rollLeft||v.rollRight?134:155));$('trace-slide').setAttribute('d',line(v=>v.slide?174:195));$('csv').disabled=!engine.rows.length;
+ $('trace-stick').setAttribute('d',line(v=>42-v.x*25));$('trace-y').setAttribute('d',line(v=>42-v.y*25));$('trace-jump').setAttribute('d',line(v=>v.jump?86:115));$('trace-roll').setAttribute('d',line(v=>(kind==='stall'?v.rollLeft:v.rollLeft||v.rollRight)?134:155));$('trace-slide').setAttribute('d',line(v=>(kind==='stall'?v.rollRight:v.slide)?174:195));$('csv').disabled=!engine.rows.length;
 }
 function interrupted(){active=null;engine.sync();trace=[];lastSample=null;resetDown=false;rate=0;pollCount=0;lastRate=performance.now()}
 function poll(){
  if(document.hidden)return;let pads;try{pads=Array.from(navigator.getGamepads?.()||[]).filter(Boolean)}catch(e){pads=[]}
  const p=pads.find(p=>p.index===active)||pads.find(p=>p.buttons.some(b=>b.pressed))||pads[0];if(!p){if(active!==null)interrupted();return}
  if(active!==p.index){interrupted();active=p.index}
- const indices=[c.jump,c.rollLeft,c.rollRight,c.slide,c.reset];if(p.axes.length<=Math.max(c.axisX,c.axisY)||p.buttons.length<=Math.max(...indices)){interrupted();return}
+ const indices=[c.jump,c.rollLeft,c.rollRight,c.reset,...(kind==='stall'?[]:[c.slide])];if(p.axes.length<=Math.max(c.axisX,c.axisY)||p.buttons.length<=Math.max(...indices)){interrupted();return}
  const t=performance.now(),x=p.axes[c.axisX]||0,y=(p.axes[c.axisY]||0)*(c.invertY?-1:1),jump=!!p.buttons[c.jump]?.pressed,resetPressed=c.reset>=0&&!!p.buttons[c.reset]?.pressed,s={t,x,y,jump,rollLeft:!!p.buttons[c.rollLeft]?.pressed,rollRight:!!p.buttons[c.rollRight]?.pressed,slide:!!p.buttons[c.slide]?.pressed};
  if(resetPressed&&!resetDown)reset();resetDown=resetPressed;engine.feed(s);lastSample=s;trace.push(s);if(trace.length>1200)trace.shift();pollCount++;if(t-lastRate>=1000){rate=pollCount*1000/(t-lastRate);pollCount=0;lastRate=t}
 }

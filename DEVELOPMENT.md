@@ -4,7 +4,7 @@
 
 The full tracked file tree of [Speedflip Lab](https://github.com/Rotzbube/speedflip-lab) at commit `5c8f426b19451a1f4e9c9f9ccc573651ca424bc6` was imported under speedflip-lab/. This is a source snapshot, not an import of Git history. The original repository and URL are retained. The trainer logic, shared trainer translations, 3D model, license, animation, styles and generated offline HTML remain byte-identical; only web navigation, web localization, URL-dependent metadata/analytics, and lab documentation were adjusted.
 
-The repository is deliberately modular: index.html is the hub; speedflip-lab/, walldash-lab/, chaindash-lab/, halfflip-lab/ and wavedash-lab/ are separate labs. shared/css/ contains navigation and hub styling. Future shared input components can be extracted after validating each mechanic. Wall Dash Lab has its own engine, trainer, localization, animation, offline build and synthetic tests. Chain Dash, Half Flip and Wave Dash share the ground trainer, engine, translations, stylesheet and schematic animation under shared/. Each lab has its own entry page and generated standalone trainer.
+The repository is deliberately modular: index.html is the hub; speedflip-lab/, walldash-lab/, chaindash-lab/, halfflip-lab/, wavedash-lab/ and stall-lab/ are separate labs. shared/css/ contains navigation and hub styling. Future shared input components can be extracted after validating each mechanic. Wall Dash Lab has its own engine, trainer, localization, animation, offline build and synthetic tests. Chain Dash, Half Flip, Wave Dash and Stall share the ground trainer, engine, translations, stylesheet and schematic animation under shared/. Each lab has its own entry page and generated standalone trainer.
 
 ## Hub localization
 
@@ -18,7 +18,7 @@ For full controller illustrations in future labs, use the existing DualShock-sty
 
 ## Lab URLs
 
-Use `speedflip-lab/`, `walldash-lab/`, `chaindash-lab/`, `halfflip-lab/` and `wavedash-lab/` as the canonical lab directories. The separate original `/speedflip-lab/` website remains unchanged.
+Use `speedflip-lab/`, `walldash-lab/`, `chaindash-lab/`, `halfflip-lab/` `wavedash-lab/` and `stall-lab/` as the canonical lab directories. The separate original `/speedflip-lab/` website remains unchanged.
 
 ## Wall Dash Lab
 
@@ -26,7 +26,7 @@ See [Wall Dash Lab documentation](walldash-lab/README.md) for the separate pract
 
 ## Ground mechanic labs
 
-The shared engine in `shared/js/ground-engine.js` has distinct profiles for Chain Dash, Half Flip and Wave Dash. The renderer reuses the existing locally hosted Octane geometry and controller artwork. These are schematic demonstrations and adjustable coaching presets, not measured physics thresholds. Each new lab has its own README explaining the default practice sequence and limits.
+The shared engine in `shared/js/ground-engine.js` has distinct profiles for Chain Dash, Half Flip, Wave Dash and Stall. The renderer reuses the existing locally hosted Octane geometry and controller artwork. These are schematic demonstrations and adjustable coaching presets, not measured physics thresholds. Each new lab has its own README explaining the default practice sequence and limits.
 
 From the repository root:
 
@@ -47,7 +47,7 @@ Extract the branch ZIP and run from the repository root:
 python -m http.server 8080
 ```
 
-Open http://localhost:8080/ and follow all five lab links. Each page must have a working return link. Open each lab, check the 3D model, language switching, demo and controller input. Test all standalone offline HTML files separately.
+Open http://localhost:8080/ and follow all six lab links. Each page must have a working return link. Open each lab, check the 3D model, language switching, demo and controller input. Test all standalone offline HTML files separately.
 
 ```sh
 node speedflip-lab/scripts/build-offline.mjs --check

@@ -16,8 +16,9 @@ RL Mechanics Lab is a collection of interactive controller trainers designed to 
 | [Chain Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/chaindash-lab/) | Repeated ground dashes, short hops, directional air roll and powerslide | [Offline](https://rotzbube.github.io/rl-mechanics-trainer/chaindash-lab/offline.html) |
 | [Half Flip Lab](https://rotzbube.github.io/rl-mechanics-trainer/halfflip-lab/) | Backflip, forward cancel, cancel hold and air-roll recovery | [Offline](https://rotzbube.github.io/rl-mechanics-trainer/halfflip-lab/offline.html) |
 | [Wave Dash Lab](https://rotzbube.github.io/rl-mechanics-trainer/wavedash-lab/) | Short hop, setup tilt, direction and dodge timing | [Offline](https://rotzbube.github.io/rl-mechanics-trainer/wavedash-lab/offline.html) |
+| [Stall Lab](https://rotzbube.github.io/rl-mechanics-trainer/stall-lab/) | Opposite lateral stick, directional air roll and second-jump input | [Offline](https://rotzbube.github.io/rl-mechanics-trainer/stall-lab/offline.html) |
 
-Each lab is dedicated to a specific mechanic. Choose a trainer from the homepage and return to the training library whenever you want to switch mechanics. All five labs have functional browser-based input practice; the newer coaching profiles are exploratory and require real-controller validation.
+Each lab is dedicated to a specific mechanic. Choose a trainer from the homepage and return to the training library whenever you want to switch mechanics. All six labs have functional browser-based input practice; the newer coaching profiles are exploratory and require real-controller validation.
 
 ## How to train
 
@@ -41,13 +42,13 @@ The Speedflip Lab includes:
 - Interactive 3D Octane animations, visual controller guides and an embedded tutorial.
 - A self-contained offline trainer.
 
-Wall Dash, Chain Dash, Half Flip and Wave Dash offer mechanic-specific timing and directional targets, session statistics, live input timelines, CSV export, optional rhythm cues, synchronized schematic Octane and controller lessons, and standalone offline trainers. Chain Dash includes re-hop timing and held powerslide; Half Flip evaluates cancel timing and hold plus directional air-roll input; Wave Dash evaluates forward and mirrored sideways setup and dodge inputs.
+Wall Dash, Chain Dash, Half Flip and Wave Dash offer mechanic-specific timing and directional targets, session statistics, live input timelines, CSV export, optional rhythm cues, synchronized schematic Octane and controller lessons, and standalone offline trainers. Chain Dash includes re-hop timing and held powerslide; Half Flip evaluates cancel timing and hold plus directional air-roll input; Wave Dash evaluates forward and mirrored sideways setup and dodge inputs. Stall evaluates the stick angle and magnitude, selected directional air roll and second-jump timing.
 
 ## Languages
 
 English, Deutsch, Français, Español, Português (Brasil), Italiano, العربية, Nederlands, Polski and Türkçe.
 
-The homepage and all five labs support all ten languages, including right-to-left layout for Arabic. Your language preference is retained when switching between labs.
+The homepage and all six labs support all ten languages, including right-to-left layout for Arabic. Your language preference is retained when switching between labs.
 
 ## No BakkesMod required
 

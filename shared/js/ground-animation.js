@@ -7,6 +7,11 @@ const ry=(v,a)=>[v[0]*Math.cos(a)+v[2]*Math.sin(a),v[1],-v[0]*Math.sin(a)+v[2]*M
 const rz=(v,a)=>[v[0]*Math.cos(a)-v[1]*Math.sin(a),v[0]*Math.sin(a)+v[1]*Math.cos(a),v[2]];
 function lessonPose(ms,c){
  const u=((ms%PERIOD)+PERIOD)%PERIOD/PERIOD,side=c.side;
+ if(c.kind==='stall'){
+  const setup=u>=.30&&u<.68,stall=u>=.46&&u<.70;
+  const lift=u<.46?1.05*smooth((u-.10)/.36):u<.70?1.05:1.05*(1-smooth((u-.70)/.23));
+  return {phase:u,x:setup?-side:0,y:0,jump:u>=.10&&u<.16||u>=.46&&u<.52,rollInput:setup?side:0,slide:false,pitch:-.08*Math.sin(Math.PI*clamp((u-.10)/.36)),roll:side*.25*smooth((u-.30)/.16)*(1-smooth((u-.70)/.23)),yaw:-.75,lift,travel:0,fade:1,stall};
+ }
  if(c.kind==='half'){
   const p=smooth((u-.24)/.28),r=smooth((u-.52)/.25),finish=smooth((u-.86)/.14);
   const x=0,y=u<.20?0:u<.45?1:u<.78?-1:0;
@@ -69,7 +74,7 @@ function makeOctaneCanvas(model){
 // Home mode uses the same three lesson poses and the shared painter.
 if(document.querySelector('[data-mechanic-preview="chaindash"]')){
  const previews=window.RLMechanicPreviews||(window.RLMechanicPreviews={});
- for(const [key,kind,side] of [['chaindash','chain',1],['halfflip','half',1],['wavedash','wave',0]]){
+ for(const [key,kind,side] of [['chaindash','chain',1],['halfflip','half',1],['wavedash','wave',0],['stall','stall',1]]){
   const config={kind,side};
   previews[key]=(canvas,ms,model,renderer)=>paint(canvas.getContext('2d'),lessonPose(ms*.5,config),{model,renderer,config,preview:true});
  }
@@ -86,12 +91,16 @@ function paint(context,p,scene={model,renderer,config}){
  if(!context)return;context.clearRect(0,0,W,H);
  const screen=v=>{const q=camera(v);return [W/2+q[0]*SCALE,GROUND-q[1]*SCALE,q[2]]};
  const line=(points,color,width=1,dash=[])=>{context.beginPath();points.forEach((v,i)=>{const a=screen(v);i?context.lineTo(a[0],a[1]):context.moveTo(a[0],a[1])});context.strokeStyle=color;context.lineWidth=width;context.setLineDash(dash);context.stroke();context.setLineDash([])};
- const shift=config.kind==='half'?0:(p.phase*2.4)% .6;
+ const shift=config.kind==='half'||config.kind==='stall'?0:(p.phase*2.4)% .6;
  for(let x=-5-shift;x<=5;x+=.6)line([[x,0,-3.6],[x,0,3.6]],'#30516d');
  for(let z=-3.6;z<=3.6;z+=.6)line([[-5,0,z],[5,0,z]],'#30516d');
  line([[-4.5,0,0],[4.5,0,0]],'#57e4a866',2,[5,6]);
  context.fillStyle='#06101b99';context.beginPath();context.ellipse(W/2+p.travel*SCALE,GROUND+13,123,15,0,0,Math.PI*2);context.fill();
  if(renderer){const q=projectModel(model,p);context.globalAlpha=p.fade;context.drawImage(renderer.render(W,H,q.project,q.rotation,true),0,0);context.globalAlpha=1}
+ if(p.stall){
+  line([[-3.4,1.05,0],[3.4,1.05,0]],'#57e4a8',2,[5,6]);
+  context.strokeStyle='#57e4a8';context.lineWidth=2;context.beginPath();context.moveTo(W/2-18,52);context.lineTo(W/2-18,70);context.moveTo(W/2+18,52);context.lineTo(W/2+18,70);context.stroke();
+ }
  if(!scene.preview){context.fillStyle='#a1bed7';context.font='11px monospace';context.fillText('OCTANE / INPUT SCHEMATIC',18,24)}
  if(!renderer){context.font='15px system-ui';context.textAlign='center';context.fillText(tr(failed?'unavailable':'loading'),W/2,H/2);context.textAlign='start'}
 }

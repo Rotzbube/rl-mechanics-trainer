@@ -12,6 +12,14 @@
 /* Home-only Octane viewport; keep hero proportions and cards unchanged. */
 .octane-art{position:relative;justify-content:space-between;overflow:hidden}.octane-stage{position:relative;display:grid;place-items:center;min-height:0;flex:1;align-content:center}.octane-stage canvas{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;opacity:0;filter:drop-shadow(0 0 7px #368aff55)}.octane-stage canvas.is-ready{opacity:1}.octane-status{position:absolute;inset:50% 12px auto;text-align:center;transform:translateY(-50%);color:#afc3d9;font-size:12px}.octane-status[hidden]{display:none}.octane-caption{align-items:center;flex-wrap:wrap;margin-top:8px}.octane-caption a{color:#82a8ca;text-decoration:none}.octane-caption a:hover{text-decoration:underline}.octane-toggle{font:600 10px/1.3 system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#b8d5eb;background:#142338;border:1px solid #365674;border-radius:6px;padding:5px 8px;cursor:pointer}.octane-toggle:focus-visible{outline:2px solid #54d7f0;outline-offset:3px}.octane-toggle:disabled{opacity:.55;cursor:default}@media(max-width:580px){.octane-stage canvas{max-height:220px}.octane-stage{min-height:180px}.octane-art{padding:10px 18px}}
 
+/* Home card motion previews: keep the original diagrams as a no-JS/model-error fallback. */
+.lab-diagram.mechanic-preview{aspect-ratio:16/9;min-height:0;width:100%}
+.mechanic-preview>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
+.mechanic-preview>canvas.is-ready{opacity:1}
+.mechanic-preview.is-ready>svg,.mechanic-preview.is-ready>span{visibility:hidden}
+.preview-toggle{margin-top:10px;font-size:.8rem}
+.preview-toggle:disabled{opacity:.55;cursor:default}
+
 /* Same palette and blueprint cards as Speedflip Lab; compact repeated-input dashboard. */
 .wd-hero{margin:0 0 20px}.wd-hero h1{max-width:none}.wd-hero canvas,.wd-lesson canvas{width:100%;height:auto;display:block;max-height:300px;object-fit:contain;filter:drop-shadow(0 0 7px #368aff40)}.wd-hero .hero-art a{color:#82a8ca}.wd-panel{background:linear-gradient(145deg,#172231,#111925);border:1px solid #2a405a;border-radius:16px;padding:18px;min-width:0}.wd-panel h3{font-size:16px;margin:0 0 12px}.wd-panel p{color:#b4c5d7;font-size:14px}.wd-connection{font-size:13px;color:#ffd078;margin-top:8px}.wd-connection.good,.good{color:#57e4a8!important}.bad{color:#ff7788!important}.wd-controls{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}.wd-field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#a6bad0;min-width:0}.wd-field input,.wd-field select{font:inherit;color:#edf5ff;background:#0d1521;border:1px solid #36516d;border-radius:8px;padding:9px;min-height:40px;width:100%;max-width:100%}.wd-controls .wd-field{flex:1 1 180px}.wd-guide{flex:2 1 290px}.wd-layout{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.3fr);gap:12px}.wd-stick-svg{display:block;width:min(100%,290px);margin:auto}.wd-live,.wd-metric-grid,.wd-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wd-live>div,.wd-metric,.wd-stat{background:#0d1521;border:1px solid #28374b;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0;color:#9cacc1;font-size:12px;overflow-wrap:anywhere}.wd-live b,.wd-metric b,.wd-stat b{font:650 clamp(16px,2.1vw,25px)/1.3 ui-monospace,Consolas,monospace;color:#edf5ff}.wd-metric small{color:#9cacc1}.wd-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}.wd-verdict{background:#0d1828;border:1px solid #324a60;border-radius:10px;padding:10px;color:#54d7f0;font-weight:700;min-height:43px}.wd-timeline,.wd-settings,.wd-rhythm,.wd-privacy{margin-top:12px}.wd-timeline svg{width:100%;max-height:155px;display:block;background:#0d1521;border-radius:8px;direction:ltr}.wd-timeline-labels{display:flex;gap:16px;color:#9cacc1;font-size:12px;direction:ltr}.wd-timeline-labels span:first-child{color:#54d7f0}.wd-timeline-labels span:last-child{color:#57e4a8}.wd-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.wd-actions button,.wd-rhythm button,.wd-settings button{cursor:pointer}.wd-rhythm{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.wd-rhythm>div{flex:1 1 250px}.wd-settings summary{font-weight:700;cursor:pointer}.wd-settings-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}.wd-check{display:flex;align-items:center;gap:8px;color:#a6bad0;font-size:12px}.wd-limit{color:#a6bad0;font-size:13px;margin:12px 0}.wd-guide-cards,.wd-lesson{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.wd-visual-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:11px ui-monospace,monospace;color:#82a8ca}.wd-lesson canvas,.wd-lesson svg{display:block;width:100%;height:auto;max-height:270px;object-fit:contain;direction:ltr}.wd-lesson input[type=range]{width:100%;accent-color:#54d7f0;margin-top:14px;direction:ltr}.wd-video{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.wd-video h3{margin:0}.wd-video iframe{display:block;flex:1 1 100%;width:100%;aspect-ratio:16/9;border:0;border-radius:9px;min-height:200px}.wd-privacy p+p{margin-top:8px}.wd-panel button:disabled{opacity:.5;cursor:default}.wd-panel button:focus-visible,.wd-field input:focus-visible,.wd-panel summary:focus-visible{outline:2px solid #54d7f0;outline-offset:3px}[dir=rtl] .wd-stick-svg{direction:ltr}@media(max-width:850px){.wd-layout,.wd-lesson{grid-template-columns:1fr}.wd-settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.wd-guide-cards{grid-template-columns:1fr}.wd-panel{padding:13px}.wd-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wd-live b{font-size:15px}.wd-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wd-hero canvas{max-height:200px}}
 </style></head><body><main><header class="hub-header"><div><p class="eyebrow">LAB / 02 · OFFLINE · v1.0</p><h1>Wall Dash Lab</h1></div><label class="language-control" for="hub-language"><span data-hub="language">Language</span><select id="hub-language" data-hub-aria="language" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="it">Italiano</option><option value="ar">العربية</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="tr">Türkçe</option></select></label></header>
@@ -27,6 +35,7 @@
 </main><script>/* Shared homepage and lab translations. */
 const HUB_STRINGS = {
   "en": {
+    "stall": "Practice stalls with opposite stick and directional air-roll inputs.",
     "language": "Language",
     "github": "GitHub",
     "support": "Support via Ko-fi",
@@ -39,7 +48,7 @@ const HUB_STRINGS = {
     "standalone": "Standalone or second screen",
     "library": "Training library",
     "choose": "Choose your mechanic",
-    "libraryLead": "Five dedicated labs. Choose a mechanic, connect your controller and start training.",
+    "libraryLead": "Six dedicated labs. Choose a mechanic, connect your controller and start training.",
     "available": "Available",
     "planned": "Planned",
     "open": "Open trainer",
@@ -69,6 +78,7 @@ const HUB_STRINGS = {
     "octanePause": "Pause animation"
   },
   "de": {
+    "stall": "Trainiere Stalls mit entgegengesetzten Stick- und Directional-Air-Roll-Eingaben.",
     "language": "Sprache",
     "github": "GitHub",
     "support": "Auf Ko-fi unterstützen",
@@ -81,7 +91,7 @@ const HUB_STRINGS = {
     "standalone": "Eigenständig oder Zweitmonitor",
     "library": "Trainingsbibliothek",
     "choose": "Wähle deine Mechanik",
-    "libraryLead": "Fünf eigenständige Labs. Wähle eine Mechanik, verbinde deinen Controller und starte das Training.",
+    "libraryLead": "Sechs eigenständige Labs. Wähle eine Mechanik, verbinde deinen Controller und starte das Training.",
     "available": "Verfügbar",
     "planned": "Geplant",
     "open": "Trainer öffnen",
@@ -111,6 +121,7 @@ const HUB_STRINGS = {
     "octanePause": "Animation pausieren"
   },
   "fr": {
+    "stall": "Entraîne les stalls avec le stick et l’air roll directionnel opposés.",
     "language": "Langue",
     "github": "GitHub",
     "support": "Soutenir sur Ko-fi",
@@ -123,7 +134,7 @@ const HUB_STRINGS = {
     "standalone": "Seul ou deuxième écran",
     "library": "Bibliothèque d'entraînement",
     "choose": "Choisis ta mécanique",
-    "libraryLead": "Cinq labs dédiés. Choisis une mécanique, connecte ta manette et commence l'entraînement.",
+    "libraryLead": "Six labs dédiés. Choisis une mécanique, connecte ta manette et commence l'entraînement.",
     "available": "Disponible",
     "planned": "Prévu",
     "open": "Ouvrir l'entraîneur",
@@ -153,6 +164,7 @@ const HUB_STRINGS = {
     "octanePause": "Mettre en pause"
   },
   "es": {
+    "stall": "Practica stalls con el stick y el air roll direccional opuestos.",
     "language": "Idioma",
     "github": "GitHub",
     "support": "Apoyar en Ko-fi",
@@ -165,7 +177,7 @@ const HUB_STRINGS = {
     "standalone": "Independiente o segunda pantalla",
     "library": "Biblioteca de entrenamiento",
     "choose": "Elige tu mecánica",
-    "libraryLead": "Cinco labs dedicados. Elige una mecánica, conecta el mando y empieza a entrenar.",
+    "libraryLead": "Seis labs dedicados. Elige una mecánica, conecta el mando y empieza a entrenar.",
     "available": "Disponible",
     "planned": "Previsto",
     "open": "Abrir entrenador",
@@ -195,6 +207,7 @@ const HUB_STRINGS = {
     "octanePause": "Pausar animación"
   },
   "pt-BR": {
+    "stall": "Pratique stalls com o analógico e o air roll direcional em sentidos opostos.",
     "language": "Idioma",
     "github": "GitHub",
     "support": "Apoiar no Ko-fi",
@@ -207,7 +220,7 @@ const HUB_STRINGS = {
     "standalone": "Independente ou segunda tela",
     "library": "Biblioteca de treino",
     "choose": "Escolha sua mecânica",
-    "libraryLead": "Cinco labs dedicados. Escolha uma mecânica, conecte o controle e comece a treinar.",
+    "libraryLead": "Seis labs dedicados. Escolha uma mecânica, conecte o controle e comece a treinar.",
     "available": "Disponível",
     "planned": "Planejado",
     "open": "Abrir treinador",
@@ -237,6 +250,7 @@ const HUB_STRINGS = {
     "octanePause": "Pausar animação"
   },
   "it": {
+    "stall": "Allenati negli stall con stick e air roll direzionale opposti.",
     "language": "Lingua",
     "github": "GitHub",
     "support": "Sostieni su Ko-fi",
@@ -249,7 +263,7 @@ const HUB_STRINGS = {
     "standalone": "Autonomo o secondo schermo",
     "library": "Libreria di allenamento",
     "choose": "Scegli la tua meccanica",
-    "libraryLead": "Cinque lab dedicati. Scegli una meccanica, collega il controller e inizia ad allenarti.",
+    "libraryLead": "Sei lab dedicati. Scegli una meccanica, collega il controller e inizia ad allenarti.",
     "available": "Disponibile",
     "planned": "Previsto",
     "open": "Apri trainer",
@@ -279,6 +293,7 @@ const HUB_STRINGS = {
     "octanePause": "Pausa animazione"
   },
   "ar": {
+    "stall": "تدرّب على Stall باستخدام العصا والدوران الهوائي الاتجاهي في اتجاهين متعاكسين.",
     "language": "اللغة",
     "github": "GitHub",
     "support": "ادعم عبر Ko-fi",
@@ -291,7 +306,7 @@ const HUB_STRINGS = {
     "standalone": "مستقل أو شاشة ثانية",
     "library": "مكتبة التدريب",
     "choose": "اختر المهارة",
-    "libraryLead": "خمسة مختبرات مخصصة. اختر مهارة وصِل وحدة التحكم وابدأ التدريب.",
+    "libraryLead": "ستة مختبرات مخصصة. اختر مهارة وصِل وحدة التحكم وابدأ التدريب.",
     "available": "متاح",
     "planned": "مخطط له",
     "open": "افتح المدرب",
@@ -321,6 +336,7 @@ const HUB_STRINGS = {
     "octanePause": "إيقاف الحركة مؤقتًا"
   },
   "nl": {
+    "stall": "Oefen stalls met tegengestelde stick- en directionele air-roll-inputs.",
     "language": "Taal",
     "github": "GitHub",
     "support": "Steun via Ko-fi",
@@ -333,7 +349,7 @@ const HUB_STRINGS = {
     "standalone": "Zelfstandig of tweede scherm",
     "library": "Trainingsbibliotheek",
     "choose": "Kies je mechanic",
-    "libraryLead": "Vijf aparte labs. Kies een mechanic, sluit je controller aan en begin met trainen.",
+    "libraryLead": "Zes aparte labs. Kies een mechanic, sluit je controller aan en begin met trainen.",
     "available": "Beschikbaar",
     "planned": "Gepland",
     "open": "Open trainer",
@@ -363,6 +379,7 @@ const HUB_STRINGS = {
     "octanePause": "Animatie pauzeren"
   },
   "pl": {
+    "stall": "Ćwicz stalle z przeciwnymi kierunkami drążka i directional air roll.",
     "language": "Język",
     "github": "GitHub",
     "support": "Wesprzyj na Ko-fi",
@@ -375,7 +392,7 @@ const HUB_STRINGS = {
     "standalone": "Samodzielnie lub drugi ekran",
     "library": "Biblioteka treningów",
     "choose": "Wybierz mechanikę",
-    "libraryLead": "Pięć osobnych labów. Wybierz mechanikę, podłącz kontroler i zacznij trening.",
+    "libraryLead": "Sześć osobnych labów. Wybierz mechanikę, podłącz kontroler i zacznij trening.",
     "available": "Dostępny",
     "planned": "Planowany",
     "open": "Otwórz trener",
@@ -405,6 +422,7 @@ const HUB_STRINGS = {
     "octanePause": "Wstrzymaj animację"
   },
   "tr": {
+    "stall": "Zıt çubuk ve yönlü air roll girdileriyle stall çalış.",
     "language": "Dil",
     "github": "GitHub",
     "support": "Ko-fi üzerinden destekle",
@@ -417,7 +435,7 @@ const HUB_STRINGS = {
     "standalone": "Tek başına veya ikinci ekran",
     "library": "Antrenman kütüphanesi",
     "choose": "Mekaniğini seç",
-    "libraryLead": "Beş özel lab. Bir mekanik seç, kontrolcünü bağla ve antrenmana başla.",
+    "libraryLead": "Altı özel lab. Bir mekanik seç, kontrolcünü bağla ve antrenmana başla.",
     "available": "Kullanılabilir",
     "planned": "Planlanıyor",
     "open": "Antrenörü aç",

@@ -1,6 +1,11 @@
 /* Shared ground-mechanic locale dictionary. */
 const GROUND_STRINGS = {
   "en": {
+    "stallGuide": "Jump and release. Hold your chosen directional air roll and push the stick fully to the opposite side, then press jump again while both inputs are active.",
+    "stallRoll": "Selected air roll only",
+    "stallMagnitude": "Stick magnitude",
+    "stallReady": "Both inputs active",
+    "stallLimit": "Practice targets only. The browser checks inputs, not whether the car stalls in the game.",
     "start": "Start training",
     "connect": "Connect controller and press a button",
     "connected": "Controller connected",
@@ -81,6 +86,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide pressed"
   },
   "de": {
+    "stallGuide": "Springe und lasse die Sprungtaste los. Halte den gewählten Directional Air Roll und drücke den Stick vollständig zur Gegenseite. Drücke erneut Springen, während beide Eingaben aktiv sind.",
+    "stallRoll": "Nur gewählter Air Roll",
+    "stallMagnitude": "Stick-Auslenkung",
+    "stallReady": "Beide Eingaben aktiv",
+    "stallLimit": "Nur Trainingsziele. Der Browser prüft Eingaben, nicht ob das Auto im Spiel tatsächlich einen Stall ausführt.",
     "start": "Training starten",
     "connect": "Controller verbinden und Taste drücken",
     "connected": "Controller verbunden",
@@ -161,6 +171,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide gedrückt"
   },
   "fr": {
+    "stallGuide": "Saute et relâche. Maintiens l’air roll directionnel choisi, pousse le stick à fond du côté opposé, puis saute à nouveau pendant que les deux entrées sont actives.",
+    "stallRoll": "Air roll choisi uniquement",
+    "stallMagnitude": "Amplitude du stick",
+    "stallReady": "Deux entrées actives",
+    "stallLimit": "Objectifs d’entraînement uniquement. Le navigateur vérifie les entrées, pas le stall dans le jeu.",
     "start": "Commencer",
     "connect": "Connecte une manette et appuie sur un bouton",
     "connected": "Manette connectée",
@@ -241,6 +256,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide appuyé"
   },
   "es": {
+    "stallGuide": "Salta y suelta. Mantén el air roll direccional elegido y mueve el stick completamente al lado contrario. Pulsa salto otra vez con ambas entradas activas.",
+    "stallRoll": "Solo air roll elegido",
+    "stallMagnitude": "Magnitud del stick",
+    "stallReady": "Ambas entradas activas",
+    "stallLimit": "Solo objetivos de práctica. El navegador verifica las entradas, no el stall en el juego.",
     "start": "Iniciar entrenamiento",
     "connect": "Conecta el mando y pulsa un botón",
     "connected": "Mando conectado",
@@ -321,6 +341,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide pulsado"
   },
   "pt-BR": {
+    "stallGuide": "Pule e solte. Segure o air roll direcional escolhido e mova o analógico totalmente para o lado oposto. Pule novamente com as duas entradas ativas.",
+    "stallRoll": "Apenas air roll escolhido",
+    "stallMagnitude": "Magnitude do analógico",
+    "stallReady": "Duas entradas ativas",
+    "stallLimit": "Apenas metas de prática. O navegador verifica entradas, não o stall no jogo.",
     "start": "Iniciar treino",
     "connect": "Conecte o controle e pressione um botão",
     "connected": "Controle conectado",
@@ -401,6 +426,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide pressionado"
   },
   "it": {
+    "stallGuide": "Salta e rilascia. Tieni premuto l’air roll direzionale scelto e spingi lo stick completamente dal lato opposto. Salta di nuovo con entrambi gli input attivi.",
+    "stallRoll": "Solo air roll scelto",
+    "stallMagnitude": "Ampiezza dello stick",
+    "stallReady": "Entrambi gli input attivi",
+    "stallLimit": "Solo obiettivi di allenamento. Il browser verifica gli input, non lo stall in gioco.",
     "start": "Inizia allenamento",
     "connect": "Collega il controller e premi un pulsante",
     "connected": "Controller connesso",
@@ -481,6 +511,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide premuto"
   },
   "ar": {
+    "stallGuide": "اقفز ثم حرّر الزر. اضغط باستمرار على زر الدوران الهوائي الاتجاهي المختار وحرّك العصا بالكامل للجهة المعاكسة، ثم اقفز مجددًا بينما الإدخالان نشطان.",
+    "stallRoll": "الدوران المختار فقط",
+    "stallMagnitude": "مقدار إزاحة العصا",
+    "stallReady": "الإدخالان نشطان",
+    "stallLimit": "أهداف تدريبية فقط. يفحص المتصفح الإدخالات وليس حدوث Stall فعلي في اللعبة.",
     "start": "ابدأ التدريب",
     "connect": "صِل وحدة التحكم واضغط زرًا",
     "connected": "وحدة التحكم متصلة",
@@ -561,6 +596,11 @@ const GROUND_STRINGS = {
     "slideActive": "الانزلاق مضغوط"
   },
   "nl": {
+    "stallGuide": "Spring en laat los. Houd de gekozen directionele air roll vast, duw de stick helemaal naar de andere kant en druk opnieuw op springen terwijl beide inputs actief zijn.",
+    "stallRoll": "Alleen gekozen air roll",
+    "stallMagnitude": "Stickuitslag",
+    "stallReady": "Beide inputs actief",
+    "stallLimit": "Alleen oefendoelen. De browser controleert inputs, niet of de auto in het spel stalt.",
     "start": "Start training",
     "connect": "Sluit controller aan en druk op een knop",
     "connected": "Controller verbonden",
@@ -641,6 +681,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide ingedrukt"
   },
   "pl": {
+    "stallGuide": "Skocz i puść przycisk. Przytrzymaj wybrany directional air roll, wychyl drążek całkowicie w przeciwną stronę i ponownie naciśnij skok, gdy oba wejścia są aktywne.",
+    "stallRoll": "Tylko wybrany air roll",
+    "stallMagnitude": "Wychylenie drążka",
+    "stallReady": "Oba wejścia aktywne",
+    "stallLimit": "Tylko cele treningowe. Przeglądarka sprawdza wejścia, nie wykonanie stalla w grze.",
     "start": "Rozpocznij trening",
     "connect": "Podłącz kontroler i naciśnij przycisk",
     "connected": "Kontroler podłączony",
@@ -721,6 +766,11 @@ const GROUND_STRINGS = {
     "slideActive": "Powerslide wciśnięty"
   },
   "tr": {
+    "stallGuide": "Zıpla ve bırak. Seçtiğin yönlü air roll tuşunu basılı tut, çubuğu tamamen zıt tarafa it ve iki girdi de etkinken tekrar zıpla.",
+    "stallRoll": "Yalnızca seçilen air roll",
+    "stallMagnitude": "Çubuk büyüklüğü",
+    "stallReady": "İki girdi de etkin",
+    "stallLimit": "Yalnızca antrenman hedefleri. Tarayıcı girdileri kontrol eder, oyunda stall gerçekleştiğini doğrulamaz.",
     "start": "Antrenmana başla",
     "connect": "Kontrolcü bağla ve bir düğmeye bas",
     "connected": "Kontrolcü bağlı",
